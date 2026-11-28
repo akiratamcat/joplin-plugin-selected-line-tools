@@ -1,7 +1,7 @@
 # 公開の準備（1.0.0）
 
 > 作成日：2026-11-29
-> 状態：準備中（公開の手順の 3 以降が残っている）
+> 状態：準備中（公開の手順の 3 と 7 以降が残っている）
 > 参考：joplin-plugin-note-history-diff の公開物（紹介文、リリースノート、README の構成）
 
 紹介文、紹介の短文、リリースノートは、joplin-plugin-note-history-diff と同じく **英語 / 日本語の併記** にする。短文は「英語 / 日本語」の 1 行、長文は英語の後に日本語を続ける。
@@ -12,8 +12,8 @@
 | --- | --- | --- |
 | `src/manifest.json` の `description`（Joplin の公式プラグインリポジトリとプラグイン画面に出る） | Sort, remove adjacent duplicates, trim, join and wrap the selected lines in the Markdown editor. / Markdown エディタで選択した行の並べ替え、連続した重複行と空白の削除、連結、指定位置での改行を行います。 | 反映済み |
 | `package.json` の `description`（npm に出る） | Sort, remove adjacent duplicates, trim, join and wrap the selected lines in the Joplin Markdown editor. / Joplin の Markdown エディタで選択した行の並べ替え、連続した重複行と空白の削除、連結、指定位置での改行を行います。 | 反映済み |
-| GitHub リポジトリの About の説明 | `package.json` の `description` と同じ文面 | リポジトリを作るときに設定する |
-| GitHub リポジトリの Topics | `joplin`、`joplin-plugin`、`sort`、`uniq`、`trim`、`join`、`wrap`、`fold`、`text-processing` | リポジトリを作るときに設定する |
+| GitHub リポジトリの About の説明 | `package.json` の `description` と同じ文面 | 設定済み（2026-11-29） |
+| GitHub リポジトリの Topics | `joplin`、`joplin-plugin`、`sort`、`uniq`、`trim`、`join`、`wrap`、`fold`、`text-processing` | 設定済み（2026-11-29） |
 | README.md / README.ja.md の冒頭 | 英語：Sort, remove adjacent duplicates, trim, join and wrap the selected lines in the Joplin Markdown editor. 日本語：Joplin の Markdown エディタで、選択した行の並べ替え、連続した重複行と空白の削除、連結、指定位置での改行を行うプラグインです。 | 反映済み（README.md は英語の後に日本語。日本語部分は README.ja.md から生成） |
 
 `src/manifest.json` には、ほかに次の項目を設定した。
@@ -71,10 +71,10 @@ First release. / 最初の公開版です。
 | --- | --- | --- | --- |
 | 1 | スクリーンショットを撮り、`docs/images/` に置く（3 章） | 利用者 | 済（2026-11-29） |
 | 2 | README と `manifest.json` にスクリーンショットを追加する | Claude | 済（2026-11-29） |
-| 3 | `CHANGELOG.md` / `CHANGELOG.ja.md` の「Unreleased」を「[1.0.0] - 公開日」に変え、比較用のリンクを直す | Claude | 未 |
-| 4 | GitHub にリポジトリ `akiratamcat/joplin-plugin-selected-line-tools` を作る（公開。About の説明と Topics は 1 章） | 利用者 | 未 |
-| 5 | リモートを設定して `main` を push する | Claude（指示があれば） | 未 |
-| 6 | リポジトリの設定で、非公開の脆弱性報告（Private vulnerability reporting）を有効にする（SECURITY.md の案内先） | 利用者 | 未 |
+| 3 | `CHANGELOG.md` / `CHANGELOG.ja.md` の「Unreleased」を「[1.0.0] - 公開日」に変え、比較用のリンクを直す | Claude | 済（2026-11-29） |
+| 4 | GitHub にリポジトリ `akiratamcat/joplin-plugin-selected-line-tools` を作る（公開。About の説明と Topics は 1 章） | 利用者 | 済（2026-11-29） |
+| 5 | リモートを設定して `main` を push する | Claude（指示があれば） | 済（2026-11-29） |
+| 6 | リポジトリの設定で、非公開の脆弱性報告（Private vulnerability reporting）を有効にする（SECURITY.md の案内先） | 利用者 | 済（2026-11-29） |
 | 7 | `npm run dist` で `.jpl` を作り直し、タグ `v1.0.0` を付けて push する | Claude（指示があれば） | 未 |
 | 8 | GitHub Releases に 2 章のリリースノートと `.jpl` を載せる | 利用者（または `gh` で Claude） | 未 |
 | 9 | npm に公開する（`npm publish`）。Joplin の公式プラグインリポジトリは、npm の `joplin-plugin` キーワードの付いたパッケージを自動で取り込む | 利用者（npm のアカウントが必要） | 未 |

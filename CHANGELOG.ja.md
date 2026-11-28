@@ -10,7 +10,9 @@
 
 ## [Unreleased]
 
-最初の公開版（未公開）です。
+## [1.0.0] - 2026-11-29
+
+最初の公開版です。
 
 ### 追加
 
@@ -22,4 +24,5 @@
 - 設定：右クリックメニューに追加する機能（ソート、連続した重複行の削除、空白文字の削除、連結、改行。初期値はすべてオフ）、ソートの比較方式（言語に依存しない Unicode 照合順、またはコードポイント順）、大文字と小文字を区別しない、数字の並びを数値として比べる、削除する空白文字の範囲（Unicode の空白すべて、または半角スペースとタブだけ）。
 - 11 言語の画面（gettext で翻訳）：英語、日本語、中国語（簡体字・繁体字）、韓国語、ドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語（ブラジル）、ロシア語。
 
-[Unreleased]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/commits/main
+[Unreleased]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/releases/tag/v1.0.0

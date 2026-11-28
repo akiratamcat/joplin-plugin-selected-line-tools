@@ -11,7 +11,9 @@ Changes that users notice are always listed. The Japanese version
 
 ## [Unreleased]
 
-First release (not yet published).
+## [1.0.0] - 2026-11-29
+
+First release.
 
 ### Added
 
@@ -23,4 +25,5 @@ First release (not yet published).
 - Settings: which commands to add to the right-click menu (sort, remove adjacent duplicate lines, remove whitespace, join, wrap; all off by default), sort comparison (language-independent Unicode collation or code point order), ignore case, compare digit sequences as numbers, and which whitespace to remove (all Unicode whitespace or space and tab only).
 - User interface in 11 languages, translated with gettext: English, Japanese, Chinese (Simplified and Traditional), Korean, German, French, Spanish, Italian, Portuguese (Brazil) and Russian.
 
-[Unreleased]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/commits/main
+[Unreleased]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/releases/tag/v1.0.0
