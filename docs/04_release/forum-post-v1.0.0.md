@@ -1,7 +1,7 @@
 # Joplin コミュニティフォーラムへの紹介の投稿（案）
 
 > 作成日：2026-11-30
-> 投稿先：Joplin Forum（<https://discourse.joplinapp.org/）の「Plugins」カテゴリ>
+> 投稿先：Joplin Forum（<https://discourse.joplinapp.org/>）の「Plugins」カテゴリ
 > 方針：シンプルに。外部リンクは GitHub リポジトリだけ。英語のみ。
 
 ## タイトル
