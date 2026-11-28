@@ -23,8 +23,8 @@ msgstr "行頭の空白文字を削除"
 msgid "Remove trailing whitespace"
 msgstr "行末の空白文字を削除"
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
-msgstr "選択行のソートと空白文字の削除に関する設定です。"
+msgid "Settings for the operations on the selected lines."
+msgstr "選択行に対する処理の設定です。"
 
 msgid "Sort: comparison method"
 msgstr "ソート：比較方式"
@@ -58,3 +58,12 @@ msgstr "半角スペースとタブだけ"
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
 msgstr "「行頭の空白文字を削除」と「行末の空白文字を削除」で使います。"
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr "ソート：「選択行を昇順にソート」「選択行を降順にソート」を右クリックメニューに追加する"
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr "連続した重複行を削除：右クリックメニューに追加する"
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
+msgstr "空白文字を削除：「行頭の空白文字を削除」「行末の空白文字を削除」を右クリックメニューに追加する"

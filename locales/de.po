@@ -23,8 +23,8 @@ msgstr "Leerraum am Zeilenanfang entfernen"
 msgid "Remove trailing whitespace"
 msgstr "Leerraum am Zeilenende entfernen"
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
-msgstr "Einstellungen zum Sortieren und zum Entfernen von Leerraum in den ausgewählten Zeilen."
+msgid "Settings for the operations on the selected lines."
+msgstr "Einstellungen für die Bearbeitung der ausgewählten Zeilen."
 
 msgid "Sort: comparison method"
 msgstr "Sortieren: Vergleichsmethode"
@@ -58,3 +58,12 @@ msgstr "Nur Leerzeichen und Tabulator"
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
 msgstr "Wird von „Leerraum am Zeilenanfang entfernen“ und „Leerraum am Zeilenende entfernen“ verwendet."
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr "Sortieren: „Ausgewählte Zeilen aufsteigend sortieren“ und „Ausgewählte Zeilen absteigend sortieren“ zum Kontextmenü hinzufügen"
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr "Aufeinanderfolgende doppelte Zeilen entfernen: zum Kontextmenü hinzufügen"
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
+msgstr "Leerraum entfernen: „Leerraum am Zeilenanfang entfernen“ und „Leerraum am Zeilenende entfernen“ zum Kontextmenü hinzufügen"

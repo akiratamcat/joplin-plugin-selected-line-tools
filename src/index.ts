@@ -1,12 +1,31 @@
 // Plugin entry point (design 4).
 
 import joplin from 'api';
-import { ContentScriptType, MenuItem, MenuItemLocation } from 'api/types';
-import { COMMANDS, ENABLED_CONDITION } from './commands';
+import { ContentScriptType, EditContextMenuFilterObject, MenuItemLocation } from 'api/types';
+import { buildMenuItems, COMMANDS, contextMenuCommands, ENABLED_CONDITION } from './commands';
 import { CONTENT_SCRIPT_ID, EDITOR_COMMAND, PLUGIN_NAME, PLUGIN_PREFIX } from './constants';
 import { LineOperation } from './core/types';
 import { _, initI18n } from './i18n';
-import { readSettings, registerSettings } from './settings';
+import { readContextMenuSettings, readSettings, registerSettings } from './settings';
+
+/**
+ * Adds the commands chosen in the settings (ST-5 to ST-7) to the editor's
+ * right-click menu. Called on every right-click, so setting changes apply at once.
+ * The filter also runs for the Rich Text editor, so nothing is added there
+ * (Joplin's `editor.codeView` setting is false). See RS-2 / RS-5.
+ */
+async function addContextMenuItems(object: EditContextMenuFilterObject): Promise<EditContextMenuFilterObject> {
+	try {
+		const [codeView] = await joplin.settings.globalValues(['editor.codeView']);
+		if (codeView !== true) return object;
+		for (const command of contextMenuCommands(await readContextMenuSettings())) {
+			object.items.push({ commandName: command.name, label: _(command.label) });
+		}
+	} catch (error) {
+		console.error('[selected-line-tools]', error);
+	}
+	return object;
+}
 
 async function runOperation(operation: LineOperation): Promise<void> {
 	try {
@@ -19,17 +38,6 @@ async function runOperation(operation: LineOperation): Promise<void> {
 		// Fail silently for the user (UI-6).
 		console.error('[selected-line-tools]', error);
 	}
-}
-
-function buildMenuItems(): MenuItem[] {
-	const items: MenuItem[] = [];
-	let previousGroup: number | null = null;
-	for (const command of COMMANDS) {
-		if (previousGroup !== null && command.group !== previousGroup) items.push({ type: 'separator' });
-		items.push({ commandName: command.name });
-		previousGroup = command.group;
-	}
-	return items;
 }
 
 joplin.plugins.register({
@@ -55,6 +63,9 @@ joplin.plugins.register({
 		// The plugin's name is not translated.
 		const menuLabel = PLUGIN_NAME;
 		await joplin.views.menus.create(`${PLUGIN_PREFIX}.editMenu`, menuLabel, buildMenuItems(), MenuItemLocation.Edit);
-		await joplin.views.menus.create(`${PLUGIN_PREFIX}.editorContextMenu`, menuLabel, buildMenuItems(), MenuItemLocation.EditorContextMenu);
+		// The editor's right-click menu cannot show menus with sub-items, and items
+		// registered with views.menuItems cannot be removed later. The commands
+		// chosen in the settings are added by a filter instead (I-20, RS-2).
+		await joplin.workspace.filterEditorContextMenu(addContextMenuItems);
 	},
 });

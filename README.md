@@ -29,7 +29,7 @@ Requirements: Joplin 3.7 or later, desktop (Windows, macOS, Linux). Mobile is no
 1. Select lines in the Markdown editor.
 2. Choose a command from one of these:
    - **Edit > Selected Line Tools**
-   - **Selected Line Tools** in the editor's right-click menu
+   - the editor's right-click menu, for the commands you turn on in the settings (none by default; they are listed there directly)
    - the command palette
 
 | Command | What it does |
@@ -46,10 +46,15 @@ Open **Tools > Options > Selected Line Tools**.
 
 | Setting | Options | Default |
 | --- | --- | --- |
+| Sort: add "Sort selected lines (ascending)" and "Sort selected lines (descending)" to the right-click menu | On / Off | Off |
 | Sort: comparison method | Unicode collation (language-independent) / Code point order (same as `LC_ALL=C sort`) | Unicode collation |
 | Sort: ignore case | On / Off (Unicode collation only) | Off |
 | Sort: compare digit sequences as numbers | On / Off (Unicode collation only; `item2` comes before `item10`) | Off |
+| Remove adjacent duplicate lines: add it to the right-click menu | On / Off | Off |
+| Remove whitespace: add "Remove leading whitespace" and "Remove trailing whitespace" to the right-click menu | On / Off | Off |
 | Whitespace to remove | All Unicode whitespace (including full-width space) / Space and tab only | All Unicode whitespace |
+
+The right-click menu settings apply the next time you right-click (no restart needed). Joplin's right-click menu cannot have sub-menus, so the commands you turn on are listed there directly.
 
 ### Good to know
 
@@ -115,7 +120,7 @@ Joplin のプラグインの画面（Windows と Linux は「ツール」→「�
 1. Markdown エディタで、処理したい行を選択します。
 2. 次のどれかで機能を選びます。
    - 「編集」→「Selected Line Tools」
-   - エディタの上で右クリックして表示されるメニューの「Selected Line Tools」
+   - エディタの上で右クリックして表示されるメニュー（設定でオンにした機能だけが直接並びます。初期状態では何も追加しません）
    - コマンドパレット
 
 | 機能 | 内容 |
@@ -132,10 +137,15 @@ Joplin のプラグインの画面（Windows と Linux は「ツール」→「�
 
 | 設定 | 選択肢 | 初期値 |
 | --- | --- | --- |
+| ソート：「選択行を昇順にソート」「選択行を降順にソート」を右クリックメニューに追加する | オン／オフ | オフ |
 | ソート：比較方式 | Unicode 照合順（言語に依存しない）／コードポイント順（`LC_ALL=C sort` と同じ） | Unicode 照合順 |
 | ソート：大文字と小文字を区別しない | オン／オフ（Unicode 照合順のときだけ有効） | オフ |
 | ソート：数字の並びを数値として比べる | オン／オフ（Unicode 照合順のときだけ有効。`item2` を `item10` より前に置く） | オフ |
+| 連続した重複行を削除：右クリックメニューに追加する | オン／オフ | オフ |
+| 空白文字を削除：「行頭の空白文字を削除」「行末の空白文字を削除」を右クリックメニューに追加する | オン／オフ | オフ |
 | 削除する空白文字 | Unicode の空白すべて（全角スペースを含む）／半角スペースとタブだけ | Unicode の空白すべて |
+
+右クリックメニューの設定は、次に右クリックしたときから反映されます（再起動はいりません）。Joplin の右クリックメニューには下の階層を作れないため、オンにした機能はメニューに直接並びます。
 
 #### 知っておくとよいこと
 

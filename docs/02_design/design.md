@@ -117,10 +117,15 @@ interface LineOperationRequest {
 
 ### 4.3 メニュー
 
-- `joplin.views.menus.create()` で、親メニュー（名前はプラグイン名「Selected Line Tools」。どの言語でも翻訳しない）と、その下の 5 つのコマンドを作る（UI-3、I-10、RS-2）。
-  - 編集メニュー：`MenuItemLocation.Edit`（UI-1）
-  - 右クリックメニュー：`MenuItemLocation.EditorContextMenu`（UI-2）
-- 子メニューの順番は 4.1 の表の順とする。ソートと重複削除の間、重複削除と空白削除の間に区切り線を入れる（`commands.ts` の `group` が変わるところに区切り線を入れる）。
+- 編集メニュー（UI-1）：`joplin.views.menus.create()` で、`MenuItemLocation.Edit` に親メニュー（名前はプラグイン名「Selected Line Tools」。どの言語でも翻訳しない）と、その下の 5 つのコマンドを作る（UI-3、I-10、RS-2）。
+- 右クリックメニュー（UI-2）：`joplin.workspace.filterEditorContextMenu()` にフィルター（`index.ts` の `addContextMenuItems()`）を登録し、右クリックのたびに、設定（ST-5〜ST-7）でオンにした機能の項目を `{ commandName, label }` の形で足す（I-20）。
+  - 足すコマンドは `commands.ts` の `contextMenuCommands()` で決める（ソートの 2 つ、連続重複行の削除、空白の削除の 2 つの 3 グループ）。既定はすべてオフで、何も足さない。
+  - 右クリックのたびに設定を読むので、設定の変更はすぐ反映される。`views.menuItems.create()` で登録した項目はあとから消せないため、この方式にした。
+  - Joplin（3.7）のエディタの右クリックメニューは親メニューに対応していないため、項目は直接並ぶ（RS-2。手動テスト M-2 で発覚）。Joplin 本体の項目の後ろに、区切り線をはさんで並ぶ。
+  - このフィルターはリッチテキストエディタの右クリックメニューでも呼ばれ、フィルターで足した項目にはコマンドの有効条件が効かない。そのため、Joplin の設定 `editor.codeView` が `true`（Markdown エディタ）のときだけ項目を足す（RS-5）。
+  - ラベルは `_()` で翻訳したコマンドのラベルを付ける。
+  - 右クリックメニューから実行したときに有効条件を通らない場合に備え、エディタ側でも読み取り専用の文書（`state.readOnly`）は変更しない（5.2）。
+- 子メニューの順番は 4.1 の表の順とする。区切り線は入れない（`commands.ts` の `buildMenuItems()`）。Joplin デスクトップ版（3.7）は、プラグインのメニュー項目の `type` を見ずに `commandName` だけで組み立てるため、`{ type: 'separator' }` を入れるとメニューバー全体の組み立てが失敗し、Electron の既定のメニュー（File / Edit / View / Window）になる（RS-2。2026-11-28 に実機で発生し、修正した）。
 
 ### 4.4 コマンドの実行
 
@@ -148,13 +153,14 @@ async function runOperation(operation: LineOperation): Promise<void> {
 
 `applyLineOperation(view, request)`（`src/contentScripts/codeMirror6.ts`）：
 
-1. `resolveTargetLines()` で対象行を決める。`null` なら何もしない（FR-0）。
-2. 対象行の内容（改行文字を含まない `line.text`）を配列に取り出す。
-3. `applyOperation()` で処理する。結果が元と同じなら何もしない（P-5、NFR-2）。
-4. 最初の対象行の先頭（`line.from`）から、最後の対象行の末尾（`line.to`、改行文字の手前）までを、結果を `state.lineBreak` でつないだ文字列で置き換える（P-3、P-4）。
-5. 同じトランザクションで、選択を解除し、カーソルを処理した範囲の末尾に置く（UI-7、I-12）。
-6. トランザクションには `isolateHistory.of('full')` を付け、直前や直後の入力と 1 つの Undo にまとめられないようにする（NFR-1）。`userEvent` は `input.selectedLineTools`。
-7. エディタにフォーカスを戻す。
+1. 文書が読み取り専用（`state.readOnly`）なら何もしない。
+2. `resolveTargetLines()` で対象行を決める。`null` なら何もしない（FR-0）。
+3. 対象行の内容（改行文字を含まない `line.text`）を配列に取り出す。
+4. `applyOperation()` で処理する。結果が元と同じなら何もしない（P-5、NFR-2）。
+5. 最初の対象行の先頭（`line.from`）から、最後の対象行の末尾（`line.to`、改行文字の手前）までを、結果を `state.lineBreak` でつないだ文字列で置き換える（P-3、P-4）。
+6. 同じトランザクションで、選択を解除し、カーソルを処理した範囲の末尾に置く（UI-7、I-12）。
+7. トランザクションには `isolateHistory.of('full')` を付け、直前や直後の入力と 1 つの Undo にまとめられないようにする（NFR-1）。`userEvent` は `input.selectedLineTools`。
+8. エディタにフォーカスを戻す。
 
 戻り値（処理したかどうか）は、ログやテストのためだけに使う。利用者には知らせない（UI-6）。
 
@@ -233,7 +239,7 @@ const ascending = mode === 'codepoint'
 - `===` による一致は、UTF-16 のコード単位が完全に同じ場合であり、UTF-8 のバイト列が同じ場合と一致する（`uniq` と同じ。FR-3-2）。
 - 処理はすべて、入力の配列を変えずに新しい配列を返す。
 
-## 7. 設定（`settings.ts`、要件書 6 章の ST-1〜ST-4）
+## 7. 設定（`settings.ts`、要件書 6 章の ST-1〜ST-7）
 
 | 要件 | キー | 型 | 選択肢 | 既定値 |
 | --- | --- | --- | --- | --- |
@@ -241,8 +247,13 @@ const ascending = mode === 'codepoint'
 | ST-2 | `selectedLineTools.sortIgnoreCase` | 真偽値 | — | `false` |
 | ST-3 | `selectedLineTools.sortNumeric` | 真偽値 | — | `false` |
 | ST-4 | `selectedLineTools.whitespace` | 文字列（列挙） | `unicode`：Unicode の空白すべて / `ascii`：半角スペースとタブだけ | `unicode` |
+| ST-5 | `selectedLineTools.contextMenuSort` | 真偽値 | — | `false` |
+| ST-6 | `selectedLineTools.contextMenuUniq` | 真偽値 | — | `false` |
+| ST-7 | `selectedLineTools.contextMenuTrim` | 真偽値 | — | `false` |
 
-- `joplin.settings.registerSection()` で、オプション画面に本プラグインのセクション（「Selected Line Tools」）を作る。
+- `joplin.settings.registerSection()` で、オプション画面に本プラグインのセクション（「Selected Line Tools」、説明は「選択行に対する処理の設定です。」）を作る。
+- Joplin は設定を登録した順に表示する（`Setting.keys()` が登録順を保つ）。登録の順は、要件書 6 章の並び順（ST-5、ST-1、ST-2、ST-3、ST-6、ST-7、ST-4）とする。
+- ST-5〜ST-7 は、右クリックのたびに `readContextMenuSettings()` で読む（4.3）。
 - `joplin.settings.registerSettings()` で登録する。すべて `public: true`。`advanced` は使わない（項目が少ないため）。
 - ST-2 と ST-3 の説明文に、「Unicode 照合順のときだけ有効」と書く（I-06）。
 - 読み出した値が想定外の場合は、既定値を使う（`normalizeSettings()`）。
@@ -275,7 +286,7 @@ const ascending = mode === 'codepoint'
 
 | 種類 | 対象 | 方法 | 状態 |
 | --- | --- | --- | --- |
-| 単体テスト | `src/core/` のすべての関数、翻訳ファイルの整合性 | Jest（ts-jest）。`tests/` に置く。`npm test` で実行する | 70 件、すべて成功（2026-11-28） |
+| 単体テスト | `src/core/` のすべての関数、翻訳ファイルの整合性 | Jest（ts-jest）。`tests/` に置く。`npm test` で実行する | 74 件、すべて成功（2026-11-28） |
 | 結合テスト（手動） | メニュー、コマンドパレット、Undo、設定の反映、翻訳、リッチテキストエディタでの動作、改行文字 | Joplin にプラグインを読み込み、[../03_test/manual-test-checklist.md](../03_test/manual-test-checklist.md) に沿って確かめる | 未実施 |
 
 単体テストで確かめていること：
@@ -293,10 +304,10 @@ const ascending = mode === 'codepoint'
 | ID | 確かめること | 結果 |
 | --- | --- | --- |
 | RS-1 | CRLF の扱い | エディタの中では LF に統一される。設計の変更は不要 |
-| RS-2 | 親メニュー、子メニュー、区切り線 | API で作れる。表示は結合テストで確認する |
+| RS-2 | 親メニュー、子メニュー、区切り線 | 編集メニューには親メニューと子メニューを作れる。**区切り線は作れない**（入れるとメニューバーが壊れる）。**右クリックメニューには親メニューを出せない**ため、単独の項目で登録する |
 | RS-3 | コマンドの有効条件 | `oneNoteSelected && markdownEditorPaneVisible && !noteIsReadOnly` を採用 |
 | RS-4 | `@codemirror/*` の共有、エディタコマンドと引数 | 雛形の設定で共有される。`registerCommand()` と `editor.execCommand` の `args` で渡せる |
-| RS-5 | リッチテキストエディタでの動作 | 有効条件でコマンドが無効になる。結合テストで確認する |
+| RS-5 | リッチテキストエディタでの動作 | 編集メニューは有効条件で無効になる（M-5 で確認）。右クリックメニューのフィルターはリッチテキストエディタでも呼ばれるため、`editor.codeView` が `true` のときだけ項目を足す |
 | RS-6 | `Intl.Collator('und')` | OS の言語に置き換えられるため、`en` を使う |
 | RS-7 | 最低バージョン | `3.7` |
 
@@ -313,7 +324,7 @@ const ascending = mode === 'codepoint'
 | UI-6 | 4.4、9 章 | `src/index.ts`、`src/contentScripts/codeMirror6.ts` |
 | UI-7 | 5.2 | `src/contentScripts/codeMirror6.ts` |
 | UI-8 | 8 章 | `src/i18n/`、`locales/`、`scripts/compile-po.js` |
-| ST-1〜ST-4 | 7 章 | `src/settings.ts` |
+| ST-1〜ST-7 | 7 章 | `src/settings.ts`、`src/commands.ts` |
 | NFR-1、NFR-2 | 1 章 P-2、P-5、5.2 | `src/contentScripts/codeMirror6.ts` |
 | NFR-3 | 1 章 P-3、P-4 | `src/contentScripts/codeMirror6.ts` |
 | NFR-4 | 1 章 P-2 | `src/contentScripts/codeMirror6.ts` |

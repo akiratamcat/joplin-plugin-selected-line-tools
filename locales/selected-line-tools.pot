@@ -19,7 +19,7 @@ msgstr ""
 msgid "Remove trailing whitespace"
 msgstr ""
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
+msgid "Settings for the operations on the selected lines."
 msgstr ""
 
 msgid "Sort: comparison method"
@@ -53,4 +53,13 @@ msgid "Space and tab only"
 msgstr ""
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
+msgstr ""
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr ""
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr ""
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr ""

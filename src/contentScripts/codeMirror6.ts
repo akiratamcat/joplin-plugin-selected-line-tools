@@ -19,6 +19,10 @@ export function applyLineOperation(view: EditorView, request: LineOperationReque
 	const { state } = view;
 	const { doc } = state;
 
+	// Never change a read-only note. Commands run from the right-click menu
+	// filter may not go through the commands' enabledCondition.
+	if (state.readOnly) return false;
+
 	// 1. Decide the target lines (FR-0).
 	const target = resolveTargetLines(
 		state.selection.ranges.map(range => ({ from: range.from, to: range.to })),

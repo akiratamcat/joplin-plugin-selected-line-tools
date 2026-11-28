@@ -13,7 +13,7 @@
 | ID | 確かめること | 結果 | 確かさ |
 | --- | --- | --- | --- |
 | RS-1 | CRLF が保たれるか | Joplin の Markdown エディタは `lineSeparator` を指定していない。CodeMirror 6 の既定の動作により、エディタの中では改行はすべて LF として扱われる。**設計の変更は不要** | ソースで確認。実機は結合テストで確認する |
-| RS-2 | 親メニュー、子メニュー、区切り線 | `joplin.views.menus.create()` は、組み込みのメニューの下に子メニューを作る。`MenuItem` は `type: 'separator'` と `submenu` を持つ。`MenuItemLocation.Edit` と `MenuItemLocation.EditorContextMenu` がある | 型定義で確認。表示は結合テストで確認する |
+| RS-2 | 親メニュー、子メニュー、区切り線 | `joplin.views.menus.create()` は、組み込みのメニューの下に子メニューを作る。`MenuItemLocation.Edit` と `MenuItemLocation.EditorContextMenu` がある。**区切り線は使えない。右クリックメニューには親メニューを出せない**（2.2 の訂正を参照） | 型定義とソースで確認。どちらも実機で発生 |
 | RS-3 | コマンドの有効条件 | `markdownEditorPaneVisible`、`oneNoteSelected`、`noteIsReadOnly` が使える。`oneNoteSelected && markdownEditorPaneVisible && !noteIsReadOnly` を採用した | ソースで確認。実機は結合テストで確認する |
 | RS-4 | `@codemirror/*` の共有、エディタコマンドと引数 | 雛形の webpack 設定で、`@codemirror/state`、`@codemirror/commands` などが外部モジュールになっている。`CodeMirrorControl` に `registerCommand()` があり、`editor.execCommand` の `args` で引数を渡せる | 型定義とビルド結果で確認 |
 | RS-5 | リッチテキストエディタでの `editor.execCommand` | RS-3 の有効条件によって、リッチテキストエディタの表示中はコマンドが無効になる。実行されても、本プラグインのエディタコマンドは TinyMCE にないため、何も起きない想定 | 結合テストで確認する |
@@ -33,7 +33,18 @@
 
 - `create(id, label, menuItems, location)` の説明：「Creates a new menu from the provided menu items and place it at the given location. As of now, it is only possible to place the menu as a sub-menu of the application build-in menus.」
 - つまり、`label` の名前の親メニューが、`location` で指定したメニューの子として作られる。
-- 区切り線は `{ type: 'separator' }` で作れる（型定義の説明より）。
+- ~~区切り線は `{ type: 'separator' }` で作れる（型定義の説明より）。~~
+- **訂正（2026-11-28）**：区切り線は使えない。型定義の `MenuItem` には `type: 'separator'` があるが、デスクトップ版の `packages/app-desktop/gui/MenuBar.tsx` の `createPluginMenuTree()` は `submenu` と `commandName` しか見ず、`type` を無視する。区切り線の項目はコマンド名のない項目として `commandToMenuItem(undefined)` に渡り、メニューバー全体の組み立てが失敗する。その結果、Joplin のメニューバーが Electron の既定のメニュー（File / Edit / View / Window）になった（Windows の Joplin 3.7.24 で発生）。型定義だけで判断し、本体のソースを確かめなかったのが原因である。プラグインのメニューには、`commandName` を持つ項目だけを入れる。
+- **訂正 2（2026-11-28）**：右クリックメニューには、`views.menus.create()` の親メニューは出ない（手動テスト M-2 が NG）。
+  - メニューバー（`MenuBar.tsx`）は、`isContextMenuItemLocation()` が真の場所の `menu` を読み飛ばす。
+  - エディタの右クリックメニュー（`packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/utils/useContextMenu.ts`）は、`menuUtils.pluginContextMenuItems(plugins, MenuItemLocation.EditorContextMenu)` で項目を作る。この関数（`packages/lib/services/commands/MenuUtils.ts`）は `menuItem` の種類のビューだけを集め、`menu` の種類は見ない。
+  - このほかに `joplin.workspace.filterEditorContextMenu` で項目を足す方法もあるが、作られる項目は単独の項目で、子メニューは作れない。
+  - 追記（I-20 の実装時）：`filterEditorContextMenu` のフィルターは、`contextMenuUtils.ts` の `buildMenuItems()` からも呼ばれ、リッチテキストエディタ（`TinyMCE/utils/useContextMenu.ts`）の右クリックメニューにも項目が出る。フィルターで足した項目は、コマンドの有効条件で無効にならない（`handleEditorContextMenuFilter()` は `enabled` を設定しない）。Joplin の設定 `editor.codeView`（非公開の設定だが `joplin.settings.globalValues()` で読める）が `true` なら Markdown エディタなので、そのときだけ項目を足す。
+  - 追記：設定画面の項目は、登録した順に並ぶ（`packages/lib/models/Setting.ts` の `keys()` が、設定の定義を登録順のまま返す）。
+  - 結論：右クリックメニューに項目を出す方法は 2 つあり、どちらも親メニューの下にまとめることはできない。
+    - `joplin.views.menuItems.create(id, commandName, MenuItemLocation.EditorContextMenu)`：起動時に登録する。項目の有効・無効はコマンドの有効条件で決まる（`MenuUtils` が `isEnabled()` を呼ぶ）。登録した項目はあとから消せない。
+    - `joplin.workspace.filterEditorContextMenu`：右クリックのたびに項目を足せる。有効条件は効かない。
+  - 採用：設定（ST-5〜ST-7）でオンにした機能だけを出し、変更をすぐ反映するため、`filterEditorContextMenu` を使う（I-20）。
 
 ### 2.3 RS-3：コマンドの有効条件
 

@@ -23,8 +23,8 @@ msgstr "Remover espaços no início da linha"
 msgid "Remove trailing whitespace"
 msgstr "Remover espaços no final da linha"
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
-msgstr "Configurações para ordenar e remover espaços nas linhas selecionadas."
+msgid "Settings for the operations on the selected lines."
+msgstr "Configurações das operações nas linhas selecionadas."
 
 msgid "Sort: comparison method"
 msgstr "Ordenação: método de comparação"
@@ -58,3 +58,12 @@ msgstr "Apenas espaço e tabulação"
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
 msgstr "Usado por “Remover espaços no início da linha” e “Remover espaços no final da linha”."
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr "Ordenação: adicionar “Ordenar as linhas selecionadas (crescente)” e “Ordenar as linhas selecionadas (decrescente)” ao menu de contexto"
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr "Remover linhas duplicadas consecutivas: adicionar ao menu de contexto"
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
+msgstr "Remover espaços: adicionar “Remover espaços no início da linha” e “Remover espaços no final da linha” ao menu de contexto"

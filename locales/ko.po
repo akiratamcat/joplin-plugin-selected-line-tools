@@ -23,8 +23,8 @@ msgstr "줄 앞의 공백 문자 삭제"
 msgid "Remove trailing whitespace"
 msgstr "줄 끝의 공백 문자 삭제"
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
-msgstr "선택한 줄의 정렬과 공백 문자 삭제에 관한 설정입니다."
+msgid "Settings for the operations on the selected lines."
+msgstr "선택한 줄에 대한 처리 설정입니다."
 
 msgid "Sort: comparison method"
 msgstr "정렬: 비교 방식"
@@ -58,3 +58,12 @@ msgstr "반각 공백과 탭만"
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
 msgstr "'줄 앞의 공백 문자 삭제'와 '줄 끝의 공백 문자 삭제'에서 사용합니다."
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr "정렬: '선택한 줄을 오름차순으로 정렬'과 '선택한 줄을 내림차순으로 정렬'을 오른쪽 클릭 메뉴에 추가"
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr "연속된 중복 줄 삭제: 오른쪽 클릭 메뉴에 추가"
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
+msgstr "공백 문자 삭제: '줄 앞의 공백 문자 삭제'와 '줄 끝의 공백 문자 삭제'를 오른쪽 클릭 메뉴에 추가"

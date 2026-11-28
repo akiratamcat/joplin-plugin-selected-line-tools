@@ -23,8 +23,8 @@ msgstr "删除行首空白字符"
 msgid "Remove trailing whitespace"
 msgstr "删除行尾空白字符"
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
-msgstr "所选行的排序和空白字符删除的设置。"
+msgid "Settings for the operations on the selected lines."
+msgstr "对所选行进行处理的设置。"
 
 msgid "Sort: comparison method"
 msgstr "排序：比较方式"
@@ -58,3 +58,12 @@ msgstr "仅半角空格和制表符"
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
 msgstr "用于“删除行首空白字符”和“删除行尾空白字符”。"
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr "排序：将“将所选行按升序排序”和“将所选行按降序排序”添加到右键菜单"
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr "删除连续的重复行：添加到右键菜单"
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
+msgstr "删除空白字符：将“删除行首空白字符”和“删除行尾空白字符”添加到右键菜单"

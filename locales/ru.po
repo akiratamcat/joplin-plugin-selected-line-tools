@@ -23,8 +23,8 @@ msgstr "Удалить пробелы в начале строки"
 msgid "Remove trailing whitespace"
 msgstr "Удалить пробелы в конце строки"
 
-msgid "Settings for sorting and whitespace removal on the selected lines."
-msgstr "Настройки сортировки и удаления пробелов в выделенных строках."
+msgid "Settings for the operations on the selected lines."
+msgstr "Настройки обработки выделенных строк."
 
 msgid "Sort: comparison method"
 msgstr "Сортировка: способ сравнения"
@@ -58,3 +58,12 @@ msgstr "Только пробел и табуляция"
 
 msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
 msgstr "Используется командами «Удалить пробелы в начале строки» и «Удалить пробелы в конце строки»."
+
+msgid "Sort: add \"Sort selected lines (ascending)\" and \"Sort selected lines (descending)\" to the right-click menu"
+msgstr "Сортировка: добавить «Сортировать выделенные строки по возрастанию» и «Сортировать выделенные строки по убыванию» в контекстное меню"
+
+msgid "Remove adjacent duplicate lines: add it to the right-click menu"
+msgstr "Удалить идущие подряд повторяющиеся строки: добавить в контекстное меню"
+
+msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
+msgstr "Удаление пробелов: добавить «Удалить пробелы в начале строки» и «Удалить пробелы в конце строки» в контекстное меню"
