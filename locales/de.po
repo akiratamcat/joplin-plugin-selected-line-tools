@@ -67,3 +67,51 @@ msgstr "Aufeinanderfolgende doppelte Zeilen entfernen: zum Kontextmenü hinzufü
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "Leerraum entfernen: „Leerraum am Zeilenanfang entfernen“ und „Leerraum am Zeilenende entfernen“ zum Kontextmenü hinzufügen"
+
+msgid "Join selected lines"
+msgstr "Ausgewählte Zeilen verbinden"
+
+msgid "Wrap selected lines at the set width"
+msgstr "Ausgewählte Zeilen an der eingestellten Breite umbrechen"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "Ausgewählte Zeilen verbinden: zum Kontextmenü hinzufügen"
+
+msgid "One space"
+msgstr "Ein Leerzeichen"
+
+msgid "None"
+msgstr "Keines"
+
+msgid "One vertical bar (|)"
+msgstr "Ein senkrechter Strich (|)"
+
+msgid "Join: separator between lines"
+msgstr "Verbinden: Trennzeichen zwischen den Zeilen"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "Ausgewählte Zeilen an der eingestellten Breite umbrechen: zum Kontextmenü hinzufügen"
+
+msgid "Wrap: width"
+msgstr "Umbrechen: Breite"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "Die Länge jeder Zeile nach dem Umbruch, gezählt wie unten gewählt."
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "Halbbreiten-Äquivalent (Zeichen voller Breite zählen als 2)"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Unicode-Zeichen (jedes Zeichen zählt als 1)"
+
+msgid "Wrap: how to count the width"
+msgstr "Umbrechen: Zählweise der Breite"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "Genau an der Breite (wie fold -w)"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "Nach dem letzten Leerraum innerhalb der Breite (wie fold -s)"
+
+msgid "Wrap: where to break"
+msgstr "Umbrechen: Position des Umbruchs"

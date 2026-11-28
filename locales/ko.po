@@ -67,3 +67,51 @@ msgstr "연속된 중복 줄 삭제: 오른쪽 클릭 메뉴에 추가"
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "공백 문자 삭제: '줄 앞의 공백 문자 삭제'와 '줄 끝의 공백 문자 삭제'를 오른쪽 클릭 메뉴에 추가"
+
+msgid "Join selected lines"
+msgstr "선택한 줄 연결"
+
+msgid "Wrap selected lines at the set width"
+msgstr "선택한 줄을 지정 위치에서 줄 바꿈"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "선택한 줄 연결: 오른쪽 클릭 메뉴에 추가"
+
+msgid "One space"
+msgstr "반각 공백 1개"
+
+msgid "None"
+msgstr "없음"
+
+msgid "One vertical bar (|)"
+msgstr "세로 막대 1개(|)"
+
+msgid "Join: separator between lines"
+msgstr "연결: 줄 사이에 넣을 문자"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "선택한 줄을 지정 위치에서 줄 바꿈: 오른쪽 클릭 메뉴에 추가"
+
+msgid "Wrap: width"
+msgstr "줄 바꿈: 너비(한 줄의 길이)"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "줄 바꿈 후 한 줄의 길이입니다. 아래에서 선택한 방식으로 셉니다."
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "반각 환산(전각 문자는 2로 계산)"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Unicode 문자 단위(모든 문자를 1로 계산)"
+
+msgid "Wrap: how to count the width"
+msgstr "줄 바꿈: 길이 계산 방식"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "정확히 지정한 너비에서(fold -w와 동일)"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "지정한 너비 안의 마지막 공백 뒤에서(fold -s와 동일)"
+
+msgid "Wrap: where to break"
+msgstr "줄 바꿈: 줄을 바꿀 위치"

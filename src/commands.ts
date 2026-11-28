@@ -1,10 +1,10 @@
-// The five plugin commands and their menu items (design 4.1, 4.3).
+// The plugin commands and their menu items (design 4.1, 4.3).
 
 import { PLUGIN_PREFIX } from './constants';
 import { LineOperation } from './core/types';
 
-/** Commands in the same group are added to the right-click menu together (ST-5 to ST-7). */
-export type ContextMenuGroup = 'sort' | 'uniq' | 'trim';
+/** Commands in the same group are added to the right-click menu together (ST-5 to ST-9). */
+export type ContextMenuGroup = 'sort' | 'uniq' | 'trim' | 'join' | 'wrap';
 
 export interface CommandDefinition {
 	name: string;
@@ -20,6 +20,8 @@ export const COMMANDS: readonly CommandDefinition[] = [
 	{ name: `${PLUGIN_PREFIX}.removeAdjacentDuplicates`, label: 'Remove adjacent duplicate lines', operation: 'uniq', contextMenuGroup: 'uniq' },
 	{ name: `${PLUGIN_PREFIX}.trimLeading`, label: 'Remove leading whitespace', operation: 'trimLeading', contextMenuGroup: 'trim' },
 	{ name: `${PLUGIN_PREFIX}.trimTrailing`, label: 'Remove trailing whitespace', operation: 'trimTrailing', contextMenuGroup: 'trim' },
+	{ name: `${PLUGIN_PREFIX}.join`, label: 'Join selected lines', operation: 'join', contextMenuGroup: 'join' },
+	{ name: `${PLUGIN_PREFIX}.wrap`, label: 'Wrap selected lines at the set width', operation: 'wrap', contextMenuGroup: 'wrap' },
 ];
 
 /**
@@ -35,10 +37,10 @@ export function buildMenuItems(): { commandName: string }[] {
 	return COMMANDS.map(command => ({ commandName: command.name }));
 }
 
-/** Which command groups the user added to the right-click menu (ST-5 to ST-7). */
+/** Which command groups the user added to the right-click menu (ST-5 to ST-9). */
 export type ContextMenuSettings = Record<ContextMenuGroup, boolean>;
 
-export const DEFAULT_CONTEXT_MENU_SETTINGS: ContextMenuSettings = { sort: false, uniq: false, trim: false };
+export const DEFAULT_CONTEXT_MENU_SETTINGS: ContextMenuSettings = { sort: false, uniq: false, trim: false, join: false, wrap: false };
 
 /** The commands to add to the editor's right-click menu, in menu order. */
 export function contextMenuCommands(settings: ContextMenuSettings): CommandDefinition[] {

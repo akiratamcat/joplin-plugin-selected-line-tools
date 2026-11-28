@@ -67,3 +67,51 @@ msgstr "Eliminar líneas duplicadas consecutivas: añadir al menú contextual"
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "Eliminar espacios: añadir «Eliminar espacios al inicio de la línea» y «Eliminar espacios al final de la línea» al menú contextual"
+
+msgid "Join selected lines"
+msgstr "Unir las líneas seleccionadas"
+
+msgid "Wrap selected lines at the set width"
+msgstr "Dividir las líneas seleccionadas en el ancho establecido"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "Unir las líneas seleccionadas: añadir al menú contextual"
+
+msgid "One space"
+msgstr "Un espacio"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "One vertical bar (|)"
+msgstr "Una barra vertical (|)"
+
+msgid "Join: separator between lines"
+msgstr "Unir: separador entre líneas"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "Dividir las líneas seleccionadas en el ancho establecido: añadir al menú contextual"
+
+msgid "Wrap: width"
+msgstr "Dividir: ancho"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "La longitud de cada línea después de dividir, contada como se elige abajo."
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "Equivalente de ancho medio (los caracteres de ancho completo cuentan como 2)"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Caracteres Unicode (cada carácter cuenta como 1)"
+
+msgid "Wrap: how to count the width"
+msgstr "Dividir: forma de contar el ancho"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "Exactamente en el ancho (como fold -w)"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "Después del último espacio dentro del ancho (como fold -s)"
+
+msgid "Wrap: where to break"
+msgstr "Dividir: dónde dividir"

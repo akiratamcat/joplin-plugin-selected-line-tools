@@ -67,3 +67,51 @@ msgstr "Rimuovi le righe duplicate consecutive: aggiungi al menu contestuale"
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "Rimozione degli spazi: aggiungi «Rimuovi gli spazi a inizio riga» e «Rimuovi gli spazi a fine riga» al menu contestuale"
+
+msgid "Join selected lines"
+msgstr "Unisci le righe selezionate"
+
+msgid "Wrap selected lines at the set width"
+msgstr "Spezza le righe selezionate alla larghezza impostata"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "Unisci le righe selezionate: aggiungi al menu contestuale"
+
+msgid "One space"
+msgstr "Uno spazio"
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "One vertical bar (|)"
+msgstr "Una barra verticale (|)"
+
+msgid "Join: separator between lines"
+msgstr "Unione: separatore tra le righe"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "Spezza le righe selezionate alla larghezza impostata: aggiungi al menu contestuale"
+
+msgid "Wrap: width"
+msgstr "A capo: larghezza"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "La lunghezza di ogni riga dopo l’andata a capo, contata come scelto sotto."
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "Equivalente a mezza larghezza (i caratteri a larghezza piena contano 2)"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Caratteri Unicode (ogni carattere conta 1)"
+
+msgid "Wrap: how to count the width"
+msgstr "A capo: modo di contare la larghezza"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "Esattamente alla larghezza (come fold -w)"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "Dopo l’ultimo spazio entro la larghezza (come fold -s)"
+
+msgid "Wrap: where to break"
+msgstr "A capo: dove andare a capo"

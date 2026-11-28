@@ -67,3 +67,51 @@ msgstr "删除连续的重复行：添加到右键菜单"
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "删除空白字符：将“删除行首空白字符”和“删除行尾空白字符”添加到右键菜单"
+
+msgid "Join selected lines"
+msgstr "合并所选行"
+
+msgid "Wrap selected lines at the set width"
+msgstr "在指定位置对所选行换行"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "合并所选行：添加到右键菜单"
+
+msgid "One space"
+msgstr "一个半角空格"
+
+msgid "None"
+msgstr "无"
+
+msgid "One vertical bar (|)"
+msgstr "一个竖线（|）"
+
+msgid "Join: separator between lines"
+msgstr "合并：行与行之间插入的字符"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "在指定位置对所选行换行：添加到右键菜单"
+
+msgid "Wrap: width"
+msgstr "换行：宽度（每行的长度）"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "换行后每行的长度，按下方选择的方式计算。"
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "半角换算（全角字符计为 2）"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Unicode 字符（每个字符计为 1）"
+
+msgid "Wrap: how to count the width"
+msgstr "换行：长度的计算方式"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "正好在指定宽度处（与 fold -w 相同）"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "在指定宽度以内最后一个空白之后（与 fold -s 相同）"
+
+msgid "Wrap: where to break"
+msgstr "换行：换行位置的决定方式"

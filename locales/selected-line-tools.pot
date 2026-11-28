@@ -63,3 +63,51 @@ msgstr ""
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr ""
+
+msgid "Join selected lines"
+msgstr ""
+
+msgid "Wrap selected lines at the set width"
+msgstr ""
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr ""
+
+msgid "One space"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "One vertical bar (|)"
+msgstr ""
+
+msgid "Join: separator between lines"
+msgstr ""
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr ""
+
+msgid "Wrap: width"
+msgstr ""
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr ""
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr ""
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr ""
+
+msgid "Wrap: how to count the width"
+msgstr ""
+
+msgid "Exactly at the width (like fold -w)"
+msgstr ""
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr ""
+
+msgid "Wrap: where to break"
+msgstr ""

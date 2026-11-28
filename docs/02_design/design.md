@@ -62,13 +62,17 @@ src/
     ├── selection.ts             … 対象行の決定（FR-0）
     ├── compare.ts               … 比較関数（FR-1-2〜FR-1-4）
     ├── whitespace.ts            … 空白文字の定義と削除（FR-5-1）
-    └── operations.ts            … ソート、重複削除、空白削除（FR-1〜FR-5）
+    ├── width.ts                 … 文字の幅（半角換算）と書記素クラスタへの分割（FR-7-1、FR-7-2）
+    ├── eastAsianWide.ts         … East Asian Width が F と W の文字の範囲の表（Unicode 17.0.0 から生成。手で編集しない）
+    ├── wrap.ts                  … 選択行の連結と、指定位置での改行（FR-6、FR-7）
+    └── operations.ts            … 各処理の振り分け（FR-1〜FR-7）
 locales/                         … 翻訳（リポジトリ直下。プラグインのパッケージには入らない）
 ├── selected-line-tools.pot      … 翻訳のひな形（英語の原文の一覧）
 └── <言語>.po                    … 言語ごとの訳（ja、zh_CN、zh_TW、ko、de、fr、es、pt_BR、it、ru）
 scripts/
 ├── compile-po.js                … locales/*.po を src/i18n/generated/catalogs.ts に変換する
-└── readme.mjs                   … README.ja.md から README.md の日本語部分を作る（--check で確認）
+├── readme.mjs                   … README.ja.md から README.md の日本語部分を作る（--check で確認）
+└── generate-east-asian-width.js … Unicode の EastAsianWidth.txt から src/core/eastAsianWide.ts を作る（Unicode の版を上げるときだけ使う）
 tests/
 ├── core/                        … core/ の単体テスト
 └── i18n.test.ts                 … UI の文字列と翻訳ファイルの整合性のテスト
@@ -78,7 +82,7 @@ tests/
 - npm スクリプト：`npm run dist`（翻訳の生成とビルド、`.jpl` の作成）、`npm test`（翻訳の生成、README.md の確認、単体テスト）、`npm run typecheck`（型チェック）、`npm run i18n:compile`（翻訳の生成）、`npm run readme`（README.md の日本語部分の生成）。
 - `LICENSE`、`THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_NOTICES.ja.md` は、webpack の設定でプラグインのパッケージ（`.jpl`）にも同梱する。
 - 基本文書（README、CHANGELOG、CONTRIBUTING、SECURITY、THIRD_PARTY_NOTICES）の構成は、joplin-plugin-note-history-diff に合わせ、英語版と日本語版（`.ja.md`）を対で置く。
-- TypeScript の設定は `strict: true`、`target: es2020` とした（Joplin 3.7 の Electron で動く範囲）。
+- TypeScript の設定は `strict: true`、`target: es2020`、`lib: es2022` とした（Joplin 3.7 の Electron で動く範囲。`Intl.Segmenter` の型を使うため `es2022` の lib を含める）。
 
 ## 4. プラグイン本体
 
@@ -91,6 +95,8 @@ tests/
 | `selectedLineTools.removeAdjacentDuplicates` | Remove adjacent duplicate lines | 連続した重複行を削除 | `uniq` | FR-3 |
 | `selectedLineTools.trimLeading` | Remove leading whitespace | 行頭の空白文字を削除 | `trimLeading` | FR-4 |
 | `selectedLineTools.trimTrailing` | Remove trailing whitespace | 行末の空白文字を削除 | `trimTrailing` | FR-5 |
+| `selectedLineTools.join` | Join selected lines | 選択行を連結 | `join` | FR-6 |
+| `selectedLineTools.wrap` | Wrap selected lines at the set width | 選択行を指定位置で改行 | `wrap` | FR-7 |
 
 - `joplin.commands.register()` で登録する。登録したコマンドは、コマンドパレットに表示される（UI-4）。
 - キーボードショートカット（`accelerator`）は指定しない（UI-5）。
@@ -109,6 +115,12 @@ interface LineOperationRequest {
     numeric: boolean;               // ST-3（mode が 'unicode' のときだけ使う）
   };
   whitespace: 'unicode' | 'ascii';  // ST-4
+  join: { separator: 'space' | 'none' | 'bar' };  // ST-12
+  wrap: {
+    width: number;                   // ST-10（1 以上の整数）
+    unit: 'halfWidth' | 'grapheme';  // ST-11
+    mode: 'width' | 'whitespace';    // ST-13
+  };
 }
 ```
 
@@ -235,11 +247,42 @@ const ascending = mode === 'codepoint'
 | `uniq` | 先頭から見て、直前に残した行と `===` で一致する行を除く | FR-3 |
 | `trimLeading` | 各行の行頭の空白を削除する | FR-4 |
 | `trimTrailing` | 各行の行末の空白を削除する | FR-5 |
+| `join` | `joinLines()`（6.5） | FR-6 |
+| `wrap` | `wrapLines()`（6.5） | FR-7 |
 
 - `===` による一致は、UTF-16 のコード単位が完全に同じ場合であり、UTF-8 のバイト列が同じ場合と一致する（`uniq` と同じ。FR-3-2）。
 - 処理はすべて、入力の配列を変えずに新しい配列を返す。
 
-## 7. 設定（`settings.ts`、要件書 6 章の ST-1〜ST-7）
+### 6.5 連結と指定位置での改行（`wrap.ts`、`width.ts`）
+
+**連結（`joinLines()`、FR-6）**
+
+- 対象行を、ST-12 の区切り（`space`：半角スペース 1 個、`none`：なし、`bar`：`|`）でつないで 1 行にする（`lines.join(separator)`）。
+- 行の内容は変えない。行頭・行末の空白も空行もそのまま（FR-6-2、FR-6-3）。対象行が 1 行なら変化しない。
+- 行数が減るので、置き換えた後の範囲は 1 行になる。カーソルはその行の末尾に置く（5.2 の手順のまま）。
+
+**文字の幅（`width.ts`、FR-7-1、FR-7-2）**
+
+- 行は `Intl.Segmenter`（`granularity: 'grapheme'`）で書記素クラスタ（見た目の 1 文字）に分け、クラスタ単位で数える。クラスタは途中で分けない。
+- 「Unicode 文字単位」（`grapheme`）：どのクラスタも 1。
+- 「半角換算」（`halfWidth`）：クラスタの幅は、含まれるコードポイントの幅の最大値とする。
+  - コードポイントの幅：一般カテゴリが Mn、Me、Cf（結合文字、ZWJ、ゼロ幅スペース、異体字セレクタなど）なら 0。East Asian Width が F または W なら 2。それ以外（曖昧 A、半角 H、狭 Na、中立 N、タブ）は 1（I-24）。
+  - 絵文字の表示を指定する U+FE0F を含むクラスタと、国旗（地域指示記号 2 つ）は 2。
+  - F と W の判定には、Unicode 17.0.0 の `EastAsianWidth.txt` から生成した範囲の表（`eastAsianWide.ts`、123 範囲）を二分探索で引く。JavaScript の正規表現では East Asian Width の属性を使えないため、表を持つ。表は Unicode License V3 のデータから作ったので、THIRD_PARTY_NOTICES に表示を載せる。
+
+**改行（`wrapLine()`、FR-7）**
+
+1. 行をクラスタに分け、それぞれの幅（ST-11 の数え方）と、Unicode の空白かどうか（6.3 の `unicode` の文字）を求める。
+2. 行の先頭から、幅の合計が ST-10 を超えない範囲でクラスタを取る。ただし、取り出す範囲の最初のクラスタは、幅が ST-10 を超えていても必ず取る（全角の文字 1 つが指定した長さより広い場合でも、先に進むため）。
+3. ST-13 が「指定した長さまでの最後の空白の後ろ」（`whitespace`）で、まだ行の残りがあるときは、取った範囲の最後の空白（範囲の最初の文字を除く）の後ろまでに範囲を縮める。空白がなければ縮めない（`fold -s` と同じ）。
+4. 取った範囲を 1 行として出力し、残りについて 2. から繰り返す。
+
+- 全角の文字が指定した長さをまたぐ場合は、その文字は次の行に送られる（2. の条件による）。
+- 改行した位置の空白は取り除かない（FR-7-4）。`whitespace` のときは、空白は前の行の末尾に残る（`fold -s` と同じ）。
+- 指定した長さ以下の行は、そのまま 1 行で出力される。
+- 1 万行の処理時間は単体テストで確かめる（NFR-6。書記素クラスタへの分割があるため、ソートより遅い。目安は 3 秒以内）。
+
+## 7. 設定（`settings.ts`、要件書 6 章の ST-1〜ST-13）
 
 | 要件 | キー | 型 | 選択肢 | 既定値 |
 | --- | --- | --- | --- | --- |
@@ -250,9 +293,16 @@ const ascending = mode === 'codepoint'
 | ST-5 | `selectedLineTools.contextMenuSort` | 真偽値 | — | `false` |
 | ST-6 | `selectedLineTools.contextMenuUniq` | 真偽値 | — | `false` |
 | ST-7 | `selectedLineTools.contextMenuTrim` | 真偽値 | — | `false` |
+| ST-8 | `selectedLineTools.contextMenuJoin` | 真偽値 | — | `false` |
+| ST-12 | `selectedLineTools.joinSeparator` | 文字列（列挙） | `space`：半角スペース 1 個 / `none`：なし / `bar`：バーティカルバー 1 個 | `space` |
+| ST-9 | `selectedLineTools.contextMenuWrap` | 真偽値 | — | `false` |
+| ST-10 | `selectedLineTools.wrapWidth` | 整数（最小値 1、刻み 1） | — | `80` |
+| ST-11 | `selectedLineTools.wrapUnit` | 文字列（列挙） | `halfWidth`：半角換算 / `grapheme`：Unicode 文字単位 | `halfWidth` |
+| ST-13 | `selectedLineTools.wrapMode` | 文字列（列挙） | `width`：指定した長さの位置 / `whitespace`：指定した長さまでの最後の空白の後ろ | `width` |
 
 - `joplin.settings.registerSection()` で、オプション画面に本プラグインのセクション（「Selected Line Tools」、説明は「選択行に対する処理の設定です。」）を作る。
-- Joplin は設定を登録した順に表示する（`Setting.keys()` が登録順を保つ）。登録の順は、要件書 6 章の並び順（ST-5、ST-1、ST-2、ST-3、ST-6、ST-7、ST-4）とする。
+- Joplin は設定を登録した順に表示する（`Setting.keys()` が登録順を保つ）。登録の順は、要件書 6 章の並び順（ST-5、ST-1、ST-2、ST-3、ST-6、ST-7、ST-4、ST-8、ST-12、ST-9、ST-10、ST-11、ST-13）とする。
+- ST-10 の値が 1 以上の整数でない場合は、既定値（80）を使う（`normalizeSettings()`）。
 - ST-5〜ST-7 は、右クリックのたびに `readContextMenuSettings()` で読む（4.3）。
 - `joplin.settings.registerSettings()` で登録する。すべて `public: true`。`advanced` は使わない（項目が少ないため）。
 - ST-2 と ST-3 の説明文に、「Unicode 照合順のときだけ有効」と書く（I-06）。
@@ -286,7 +336,7 @@ const ascending = mode === 'codepoint'
 
 | 種類 | 対象 | 方法 | 状態 |
 | --- | --- | --- | --- |
-| 単体テスト | `src/core/` のすべての関数、翻訳ファイルの整合性 | Jest（ts-jest）。`tests/` に置く。`npm test` で実行する | 74 件、すべて成功（2026-11-28） |
+| 単体テスト | `src/core/` のすべての関数、翻訳ファイルの整合性 | Jest（ts-jest）。`tests/` に置く。`npm test` で実行する | 102 件、すべて成功（2026-11-28） |
 | 結合テスト（手動） | メニュー、コマンドパレット、Undo、設定の反映、翻訳、リッチテキストエディタでの動作、改行文字 | Joplin にプラグインを読み込み、[../03_test/manual-test-checklist.md](../03_test/manual-test-checklist.md) に沿って確かめる | 未実施 |
 
 単体テストで確かめていること：
@@ -295,7 +345,10 @@ const ascending = mode === 'codepoint'
 - ソート：照合のロケールが `en` になること、言語の混在、文字の種類ごとの順番、大文字と小文字、アクセント、サロゲートペアの文字、空行、自然順のオンとオフ、漢数字を数として扱わないこと、比較で等しい行の比べ直し、降順が昇順のちょうど逆になること、コードポイント順が UTF-8 のバイト順と同じになること
 - 重複削除：連続する重複、連続しない重複（残す）、空行の連続、大文字と小文字や NFC と NFD の違い（別の行として扱う）
 - 空白削除：半角スペース、タブ、全角スペース、NBSP、U+2003、U+200B と U+FEFF（削除しない）、空白だけの行、設定の 2 つの値
-- 性能：1 万行のソートが 1 秒以内に終わること（NFR-6）
+- 連結：3 種類の区切り、行の内容を変えないこと、1 行だけのとき
+- 文字の幅：全角・広、半角・曖昧・タブ、幅のない文字、結合文字・絵文字の組み合わせ・国旗・U+FE0F、表の引き方、書記素クラスタへの分割
+- 改行：指定した長さ以下の行、`fold -w` 相当、全角の文字の扱い（またぐ場合、指定した長さより広い場合）、Unicode 文字単位、絵文字やサロゲートペアを分けないこと、`fold -s` 相当（空白の後ろで改行、空白がない場合、全角スペース）、タブ、要求の検証
+- 性能：1 万行のソートが 1 秒以内、1 万行の改行が 3 秒以内に終わること（NFR-6）
 
 ## 11. 調査事項
 
@@ -319,12 +372,13 @@ const ascending = mode === 'codepoint'
 | FR-1、FR-2 | 6.2、6.4 | `src/core/compare.ts`、`src/core/operations.ts` |
 | FR-3 | 6.4 | `src/core/operations.ts` |
 | FR-4、FR-5 | 6.3、6.4 | `src/core/whitespace.ts`、`src/core/operations.ts` |
+| FR-6、FR-7 | 6.5 | `src/core/wrap.ts`、`src/core/width.ts`、`src/core/eastAsianWide.ts` |
 | UI-1〜UI-3 | 4.3 | `src/index.ts` |
 | UI-4、UI-5 | 4.1 | `src/index.ts`、`src/commands.ts` |
 | UI-6 | 4.4、9 章 | `src/index.ts`、`src/contentScripts/codeMirror6.ts` |
 | UI-7 | 5.2 | `src/contentScripts/codeMirror6.ts` |
 | UI-8 | 8 章 | `src/i18n/`、`locales/`、`scripts/compile-po.js` |
-| ST-1〜ST-7 | 7 章 | `src/settings.ts`、`src/commands.ts` |
+| ST-1〜ST-13 | 7 章 | `src/settings.ts`、`src/commands.ts` |
 | NFR-1、NFR-2 | 1 章 P-2、P-5、5.2 | `src/contentScripts/codeMirror6.ts` |
 | NFR-3 | 1 章 P-3、P-4 | `src/contentScripts/codeMirror6.ts` |
 | NFR-4 | 1 章 P-2 | `src/contentScripts/codeMirror6.ts` |

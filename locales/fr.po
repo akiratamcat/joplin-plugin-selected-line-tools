@@ -67,3 +67,51 @@ msgstr "Supprimer les lignes en double consécutives : ajouter au menu contextue
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "Suppression des espaces : ajouter « Supprimer les espaces en début de ligne » et « Supprimer les espaces en fin de ligne » au menu contextuel"
+
+msgid "Join selected lines"
+msgstr "Joindre les lignes sélectionnées"
+
+msgid "Wrap selected lines at the set width"
+msgstr "Couper les lignes sélectionnées à la largeur définie"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "Joindre les lignes sélectionnées : ajouter au menu contextuel"
+
+msgid "One space"
+msgstr "Une espace"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "One vertical bar (|)"
+msgstr "Une barre verticale (|)"
+
+msgid "Join: separator between lines"
+msgstr "Jonction : séparateur entre les lignes"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "Couper les lignes sélectionnées à la largeur définie : ajouter au menu contextuel"
+
+msgid "Wrap: width"
+msgstr "Coupure : largeur"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "La longueur de chaque ligne après la coupure, comptée comme choisi ci-dessous."
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "Équivalent demi-chasse (les caractères pleine chasse comptent pour 2)"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Caractères Unicode (chaque caractère compte pour 1)"
+
+msgid "Wrap: how to count the width"
+msgstr "Coupure : façon de compter la largeur"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "Exactement à la largeur (comme fold -w)"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "Après le dernier espace dans la largeur (comme fold -s)"
+
+msgid "Wrap: where to break"
+msgstr "Coupure : position de la coupure"

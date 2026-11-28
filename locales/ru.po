@@ -67,3 +67,51 @@ msgstr "Удалить идущие подряд повторяющиеся ст
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "Удаление пробелов: добавить «Удалить пробелы в начале строки» и «Удалить пробелы в конце строки» в контекстное меню"
+
+msgid "Join selected lines"
+msgstr "Объединить выделенные строки"
+
+msgid "Wrap selected lines at the set width"
+msgstr "Перенести выделенные строки по заданной ширине"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "Объединить выделенные строки: добавить в контекстное меню"
+
+msgid "One space"
+msgstr "Один пробел"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "One vertical bar (|)"
+msgstr "Одна вертикальная черта (|)"
+
+msgid "Join: separator between lines"
+msgstr "Объединение: разделитель между строками"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "Перенести выделенные строки по заданной ширине: добавить в контекстное меню"
+
+msgid "Wrap: width"
+msgstr "Перенос: ширина"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "Длина каждой строки после переноса, считается способом, выбранным ниже."
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "В полуширинных символах (полноширинные символы считаются за 2)"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Символы Unicode (каждый символ считается за 1)"
+
+msgid "Wrap: how to count the width"
+msgstr "Перенос: способ подсчёта ширины"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "Точно по ширине (как fold -w)"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "После последнего пробела в пределах ширины (как fold -s)"
+
+msgid "Wrap: where to break"
+msgstr "Перенос: место переноса"

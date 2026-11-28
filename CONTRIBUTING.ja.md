@@ -32,13 +32,13 @@ npm run dist    # プラグインのファイル（.jpl）を publish/ に作る
 
 | パス | 内容 |
 | --- | --- |
-| `src/core/` | 選択範囲から対象行を決める処理、比較、空白、行の処理（Joplin と CodeMirror のコードを含まない） |
+| `src/core/` | 選択範囲から対象行を決める処理、比較、空白、文字の幅、連結と改行、行の処理（Joplin と CodeMirror のコードを含まない）。`eastAsianWide.ts` は Unicode のデータから生成したもの |
 | `src/contentScripts/` | CodeMirror 6 のコンテンツスクリプト。処理を 1 回のトランザクションでエディタに反映する |
 | `src/index.ts`、`src/commands.ts`、`src/settings.ts` | プラグインの入口、コマンドとメニュー、設定 |
 | `src/i18n/` | gettext の翻訳（`index.ts`）、言語の決定（`locale.ts`）、まとめた翻訳 |
 | `locales/` | 翻訳（`.po`）とひな形（`.pot`） |
 | `tests/` | 単体テスト |
-| `scripts/` | `readme.mjs`（README.md の日本語部分を作る）、`compile-po.js`（翻訳） |
+| `scripts/` | `readme.mjs`（README.md の日本語部分を作る）、`compile-po.js`（翻訳）、`generate-east-asian-width.js`（Unicode の `EastAsianWidth.txt` から `src/core/eastAsianWide.ts` を作る。Unicode の版を上げるときだけ使い、THIRD_PARTY_NOTICES も直す） |
 
 ## 英語と日本語の文書
 

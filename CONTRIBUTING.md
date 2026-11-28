@@ -32,13 +32,13 @@ The unit tests cover the code that does not depend on the Joplin API or CodeMirr
 
 | Path | Contents |
 | --- | --- |
-| `src/core/` | Target lines from the selection, comparison, whitespace, and the line operations (no Joplin or CodeMirror code) |
+| `src/core/` | Target lines from the selection, comparison, whitespace, character widths, join and wrap, and the line operations (no Joplin or CodeMirror code). `eastAsianWide.ts` is generated from Unicode data |
 | `src/contentScripts/` | CodeMirror 6 content script: applies an operation to the editor as one transaction |
 | `src/index.ts`, `src/commands.ts`, `src/settings.ts` | Plugin entry point, commands and menus, settings |
 | `src/i18n/` | gettext lookup (`index.ts`), locale choice (`locale.ts`) and the compiled catalogs |
 | `locales/` | Translations (`.po`) and the template (`.pot`) |
 | `tests/` | Unit tests |
-| `scripts/` | `readme.mjs` (builds the Japanese half of README.md), `compile-po.js` (translations) |
+| `scripts/` | `readme.mjs` (builds the Japanese half of README.md), `compile-po.js` (translations), `generate-east-asian-width.js` (builds `src/core/eastAsianWide.ts` from Unicode's `EastAsianWidth.txt`; run it only when moving to a new Unicode version, and update THIRD_PARTY_NOTICES) |
 
 ## Documents in two languages
 

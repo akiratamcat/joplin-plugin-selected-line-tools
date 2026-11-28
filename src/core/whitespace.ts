@@ -26,6 +26,11 @@ const SETS: Record<WhitespaceSet, ReadonlySet<number>> = {
 // A loop is used instead of a regular expression to avoid quadratic
 // backtracking with `[...]+$` on long lines.
 
+/** True when the text is a single Unicode whitespace character (the 'unicode' set). Used to find break points when wrapping. */
+export function isUnicodeWhitespace(text: string): boolean {
+	return text.length === 1 && SETS.unicode.has(text.charCodeAt(0));
+}
+
 export function trimLeadingWhitespace(line: string, set: WhitespaceSet): string {
 	const chars = SETS[set];
 	let start = 0;

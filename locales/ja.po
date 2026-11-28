@@ -67,3 +67,51 @@ msgstr "連続した重複行を削除：右クリックメニューに追加す
 
 msgid "Remove whitespace: add \"Remove leading whitespace\" and \"Remove trailing whitespace\" to the right-click menu"
 msgstr "空白文字を削除：「行頭の空白文字を削除」「行末の空白文字を削除」を右クリックメニューに追加する"
+
+msgid "Join selected lines"
+msgstr "選択行を連結"
+
+msgid "Wrap selected lines at the set width"
+msgstr "選択行を指定位置で改行"
+
+msgid "Join selected lines: add it to the right-click menu"
+msgstr "選択行を連結：右クリックメニューに追加する"
+
+msgid "One space"
+msgstr "半角スペース 1 個"
+
+msgid "None"
+msgstr "なし"
+
+msgid "One vertical bar (|)"
+msgstr "バーティカルバー 1 個（|）"
+
+msgid "Join: separator between lines"
+msgstr "連結：行と行の間に入れる文字"
+
+msgid "Wrap selected lines at the set width: add it to the right-click menu"
+msgstr "選択行を指定位置で改行：右クリックメニューに追加する"
+
+msgid "Wrap: width"
+msgstr "改行：位置（1 行の長さ）"
+
+msgid "The length of each line after wrapping, counted as chosen below."
+msgstr "改行した後の 1 行の長さです。下の「長さの数え方」で数えます。"
+
+msgid "Half-width equivalent (full-width characters count as 2)"
+msgstr "半角換算（全角の文字は 2 と数える）"
+
+msgid "Unicode characters (every character counts as 1)"
+msgstr "Unicode 文字単位（どの文字も 1 と数える）"
+
+msgid "Wrap: how to count the width"
+msgstr "改行：長さの数え方"
+
+msgid "Exactly at the width (like fold -w)"
+msgstr "指定した長さの位置（fold -w と同じ）"
+
+msgid "After the last whitespace within the width (like fold -s)"
+msgstr "指定した長さまでの最後の空白の後ろ（fold -s と同じ）"
+
+msgid "Wrap: where to break"
+msgstr "改行：改行する位置の決め方"

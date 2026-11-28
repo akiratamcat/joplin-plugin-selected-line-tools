@@ -1,9 +1,10 @@
-// Line operations (requirements FR-1 to FR-5, design 6.4).
+// Line operations (requirements FR-1 to FR-7, design 6.4).
 // Every function returns a new array and never changes its input.
 
 import { createLineComparator } from './compare';
 import { LineOperationRequest, SortOptions, WhitespaceSet } from './types';
 import { trimLeadingWhitespace, trimTrailingWhitespace } from './whitespace';
+import { joinLines, wrapLines } from './wrap';
 
 export function sortLines(lines: readonly string[], options: SortOptions, descending: boolean): string[] {
 	return [...lines].sort(createLineComparator(options, descending));
@@ -34,6 +35,8 @@ export function applyOperation(lines: readonly string[], request: LineOperationR
 	case 'uniq': return removeAdjacentDuplicates(lines);
 	case 'trimLeading': return trimLeading(lines, request.whitespace);
 	case 'trimTrailing': return trimTrailing(lines, request.whitespace);
+	case 'join': return joinLines(lines, request.join);
+	case 'wrap': return wrapLines(lines, request.wrap);
 	default: {
 		const unknown: never = request.operation;
 		throw new Error(`Unknown line operation: ${String(unknown)}`);

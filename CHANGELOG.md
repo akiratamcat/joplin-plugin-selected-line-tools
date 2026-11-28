@@ -18,7 +18,9 @@ First release (not yet published).
 - Commands for the selected lines in the Markdown editor: **Sort selected lines (ascending)**, **Sort selected lines (descending)**, **Remove adjacent duplicate lines**, **Remove leading whitespace** and **Remove trailing whitespace**. Every line that is even partly selected is processed.
 - The commands are in **Edit > Selected Line Tools**, in the command palette, and, for the commands turned on in the settings, directly in the editor's right-click menu (none by default). They are disabled outside the Markdown editor.
 - Each command is one undo step. The note is not modified when nothing would change.
-- Settings: which commands to add to the right-click menu (sort, remove adjacent duplicate lines, remove whitespace; all off by default), sort comparison (language-independent Unicode collation or code point order), ignore case, compare digit sequences as numbers, and which whitespace to remove (all Unicode whitespace or space and tab only).
+- **Join selected lines**: joins the selected lines into one line, with one space (default), nothing or one vertical bar between them.
+- **Wrap selected lines at the set width**: breaks long lines at the set width (default 80), counted in half-width equivalents (default) or Unicode characters, either exactly at the width (default) or after the last whitespace within it. Characters, including emoji sequences, are never split.
+- Settings: which commands to add to the right-click menu (sort, remove adjacent duplicate lines, remove whitespace, join, wrap; all off by default), sort comparison (language-independent Unicode collation or code point order), ignore case, compare digit sequences as numbers, and which whitespace to remove (all Unicode whitespace or space and tab only).
 - User interface in 11 languages, translated with gettext: English, Japanese, Chinese (Simplified and Traditional), Korean, German, French, Spanish, Italian, Portuguese (Brazil) and Russian.
 
 [Unreleased]: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/commits/main
