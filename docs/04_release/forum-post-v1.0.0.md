@@ -1,6 +1,8 @@
-# Joplin コミュニティフォーラムへの紹介の投稿（案）
+# Joplin コミュニティフォーラムへの紹介の投稿
 
 > 作成日：2026-11-30
+> 状態：投稿済み（2026-11-30。投稿の文面は利用者が手で調整したもの）
+> 投稿：<https://discourse.joplinapp.org/t/selected-line-tools-sort-remove-duplicates-trim-join-and-wrap-the-selected-lines/51775>
 > 投稿先：Joplin Forum（<https://discourse.joplinapp.org/>）の「Plugins」カテゴリ
 > 方針：シンプルに。外部リンクは GitHub リポジトリだけ。英語のみ。
 

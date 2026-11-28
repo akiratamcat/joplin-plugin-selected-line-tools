@@ -63,7 +63,7 @@ joplin-plugin-selected-line-tools/
 | ファイル | 内容 | 状態 |
 | --- | --- | --- |
 | [release-v1.0.0.md](04_release/release-v1.0.0.md) | 1.0.0 の公開の準備（英語 / 日本語の紹介文、リリースノートの下書き、スクリーンショット、公開の手順） | 完了（2026-11-29 公開、2026-11-30 Joplin のプラグイン画面で確認） |
-| [forum-post-v1.0.0.md](04_release/forum-post-v1.0.0.md) | Joplin コミュニティフォーラムへの紹介の投稿（案。英語 / 日本語の併記） | 案 |
+| [forum-post-v1.0.0.md](04_release/forum-post-v1.0.0.md) | Joplin コミュニティフォーラムへの紹介の投稿（英語のみ） | 投稿済み（2026-11-30） |
 
 ### research（調査）
 
