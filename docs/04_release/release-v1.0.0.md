@@ -75,8 +75,8 @@ First release. / 最初の公開版です。
 | 4 | GitHub にリポジトリ `akiratamcat/joplin-plugin-selected-line-tools` を作る（公開。About の説明と Topics は 1 章） | 利用者 | 済（2026-11-29） |
 | 5 | リモートを設定して `main` を push する | Claude（指示があれば） | 済（2026-11-29） |
 | 6 | リポジトリの設定で、非公開の脆弱性報告（Private vulnerability reporting）を有効にする（SECURITY.md の案内先） | 利用者 | 済（2026-11-29） |
-| 7 | `npm run dist` で `.jpl` を作り直し、タグ `v1.0.0` を付けて push する | Claude（指示があれば） | 未 |
-| 8 | GitHub Releases に 2 章のリリースノートと `.jpl` を載せる | 利用者（または `gh` で Claude） | 未 |
+| 7 | `npm run dist` で `.jpl` を作り直し、タグ `v1.0.0` を付けて push する | Claude（指示があれば） | 済（2026-11-29） |
+| 8 | GitHub Releases に 2 章のリリースノートと `.jpl` を載せる | 利用者（または `gh` で Claude） | 済（2026-11-29） |
 | 9 | npm に公開する（`npm publish`）。Joplin の公式プラグインリポジトリは、npm の `joplin-plugin` キーワードの付いたパッケージを自動で取り込む | 利用者（npm のアカウントが必要） | 未 |
 | 10 | Joplin のプラグイン画面で検索できることを確かめる | 利用者 | 未 |
 
