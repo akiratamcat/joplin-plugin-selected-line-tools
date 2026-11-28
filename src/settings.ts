@@ -2,7 +2,7 @@
 
 import joplin from 'api';
 import { SettingItemType } from 'api/types';
-import { PLUGIN_PREFIX } from './constants';
+import { PLUGIN_NAME, PLUGIN_PREFIX } from './constants';
 import { DEFAULT_SETTINGS, OperationSettings, SortMode, WhitespaceSet } from './core/types';
 import { _ } from './i18n';
 
@@ -17,7 +17,8 @@ export const SETTING_KEYS = {
 
 export async function registerSettings(): Promise<void> {
 	await joplin.settings.registerSection(SECTION, {
-		label: _('Selected Line Tools'),
+		// The plugin's name is not translated.
+		label: PLUGIN_NAME,
 		iconName: 'fas fa-sort-alpha-down',
 		description: _('Settings for sorting and whitespace removal on the selected lines.'),
 	});

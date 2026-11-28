@@ -52,11 +52,9 @@ src/
 ├── commands.ts                  … 5 つのコマンドの定義表と、有効条件
 ├── settings.ts                  … 設定の登録と読み出し（7 章）
 ├── i18n/
-│   ├── index.ts                 … 翻訳関数 _() と、表示言語の決定
+│   ├── index.ts                 … 翻訳関数 _()（gettext）
+│   ├── locale.ts                … 表示言語の決定（対応言語の一覧と別名表）
 │   └── generated/catalogs.ts    … PO ファイルから生成した翻訳表（ビルド時に生成。git の管理外）
-├── locales/
-│   ├── messages.pot             … 翻訳のひな形（英語の原文の一覧）
-│   └── ja.po                    … 日本語
 ├── contentScripts/
 │   └── codeMirror6.ts           … CodeMirror 6 のコンテンツスクリプト（5 章）
 └── core/                        … Joplin と CodeMirror に依存しない純粋な処理
@@ -65,15 +63,21 @@ src/
     ├── compare.ts               … 比較関数（FR-1-2〜FR-1-4）
     ├── whitespace.ts            … 空白文字の定義と削除（FR-5-1）
     └── operations.ts            … ソート、重複削除、空白削除（FR-1〜FR-5）
+locales/                         … 翻訳（リポジトリ直下。プラグインのパッケージには入らない）
+├── selected-line-tools.pot      … 翻訳のひな形（英語の原文の一覧）
+└── <言語>.po                    … 言語ごとの訳（ja、zh_CN、zh_TW、ko、de、fr、es、pt_BR、it、ru）
 scripts/
-└── compile-po.js                … src/locales/*.po を src/i18n/generated/catalogs.ts に変換する
+├── compile-po.js                … locales/*.po を src/i18n/generated/catalogs.ts に変換する
+└── readme.mjs                   … README.ja.md から README.md の日本語部分を作る（--check で確認）
 tests/
 ├── core/                        … core/ の単体テスト
 └── i18n.test.ts                 … UI の文字列と翻訳ファイルの整合性のテスト
 ```
 
 - コンテンツスクリプトは、`plugin.config.json` の `extraScripts` に登録し、別のファイル（`dist/contentScripts/codeMirror6.js`）としてビルドする。
-- npm スクリプト：`npm run dist`（翻訳の生成とビルド、`.jpl` の作成）、`npm test`（翻訳の生成と単体テスト）、`npm run typecheck`（型チェック）。
+- npm スクリプト：`npm run dist`（翻訳の生成とビルド、`.jpl` の作成）、`npm test`（翻訳の生成、README.md の確認、単体テスト）、`npm run typecheck`（型チェック）、`npm run i18n:compile`（翻訳の生成）、`npm run readme`（README.md の日本語部分の生成）。
+- `LICENSE`、`THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_NOTICES.ja.md` は、webpack の設定でプラグインのパッケージ（`.jpl`）にも同梱する。
+- 基本文書（README、CHANGELOG、CONTRIBUTING、SECURITY、THIRD_PARTY_NOTICES）の構成は、joplin-plugin-note-history-diff に合わせ、英語版と日本語版（`.ja.md`）を対で置く。
 - TypeScript の設定は `strict: true`、`target: es2020` とした（Joplin 3.7 の Electron で動く範囲）。
 
 ## 4. プラグイン本体
@@ -113,7 +117,7 @@ interface LineOperationRequest {
 
 ### 4.3 メニュー
 
-- `joplin.views.menus.create()` で、親メニュー（名前はプラグイン名。日本語では「選択行ツール」）と、その下の 5 つのコマンドを作る（UI-3、I-10、RS-2）。
+- `joplin.views.menus.create()` で、親メニュー（名前はプラグイン名「Selected Line Tools」。どの言語でも翻訳しない）と、その下の 5 つのコマンドを作る（UI-3、I-10、RS-2）。
   - 編集メニュー：`MenuItemLocation.Edit`（UI-1）
   - 右クリックメニュー：`MenuItemLocation.EditorContextMenu`（UI-2）
 - 子メニューの順番は 4.1 の表の順とする。ソートと重複削除の間、重複削除と空白削除の間に区切り線を入れる（`commands.ts` の `group` が変わるところに区切り線を入れる）。
@@ -238,7 +242,7 @@ const ascending = mode === 'codepoint'
 | ST-3 | `selectedLineTools.sortNumeric` | 真偽値 | — | `false` |
 | ST-4 | `selectedLineTools.whitespace` | 文字列（列挙） | `unicode`：Unicode の空白すべて / `ascii`：半角スペースとタブだけ | `unicode` |
 
-- `joplin.settings.registerSection()` で、オプション画面に本プラグインのセクション（「選択行ツール」）を作る。
+- `joplin.settings.registerSection()` で、オプション画面に本プラグインのセクション（「Selected Line Tools」）を作る。
 - `joplin.settings.registerSettings()` で登録する。すべて `public: true`。`advanced` は使わない（項目が少ないため）。
 - ST-2 と ST-3 の説明文に、「Unicode 照合順のときだけ有効」と書く（I-06）。
 - 読み出した値が想定外の場合は、既定値を使う（`normalizeSettings()`）。
@@ -246,15 +250,16 @@ const ascending = mode === 'codepoint'
 ## 8. 翻訳（`i18n/`、UI-8）
 
 - Joplin のプラグイン API には、プラグイン向けの翻訳関数がない（RS 調査で確認）。このため、翻訳の仕組みをプラグイン側で持つ。
-- 表示言語は `joplin.settings.globalValues(['locale'])`（例：`ja_JP`）で取得する（`globalValue()` は非推奨）。まず完全に一致する言語（`ja_JP`）、次に言語の部分（`ja`）を探し、どちらもなければ英語の原文を表示する。
+- 表示言語は `joplin.settings.globalValues(['locale'])`（例：`ja_JP`）で取得する（`globalValue()` は非推奨）。`src/i18n/locale.ts` の `resolveLocale()` で、完全に一致する言語、言語の部分、別名表（`zh_HK`→`zh_TW`、`zh`→`zh_CN`、`pt_PT`→`pt_BR` など）の順に探し、どれもなければ英語の原文を表示する。対応言語と規則は joplin-plugin-note-history-diff と同じ（I-13）。
+- 対応言語：英語（原文）、ja、zh_CN、zh_TW、ko、de、fr、es、pt_BR、it、ru。プラグイン名「Selected Line Tools」は翻訳の対象にせず、どの言語でも英語で表示する（`src/constants.ts` の `PLUGIN_NAME`。joplin-plugin-note-history-diff と同じ）。
 - 翻訳の元データは gettext の形式とする。
-  - `src/locales/messages.pot`：英語の原文（`msgid`）の一覧。
-  - `src/locales/<言語>.po`：言語ごとの訳（例：`ja.po`、`zh_CN.po`）。
+  - `locales/selected-line-tools.pot`：英語の原文（`msgid`）の一覧。
+  - `locales/<言語>.po`：言語ごとの訳（例：`ja.po`、`zh_CN.po`）。
 - ビルドの前に `scripts/compile-po.js` で PO ファイルを TypeScript の翻訳表（`src/i18n/generated/catalogs.ts`）に変換し、プラグインに静的に組み込む。実行時にファイルを読み込まないので、読み込みや解析の処理がいらない。
   - `#, fuzzy` の付いた訳と、空の訳は使わない（英語を表示する）。
-  - `messages.pot` にない `msgid` があれば、変換を失敗させる。
-- 言語を増やすときは、`messages.pot` を写して `<言語>.po` を作り、訳を書くだけでよい（I-13）。
-- 単体テスト（`tests/i18n.test.ts`）で、ソースの中の UI の文字列がすべて `messages.pot` にあることと、各 PO ファイルがすべての文字列を訳していることを確かめる。
+  - `selected-line-tools.pot` にない `msgid` があれば、変換を失敗させる。
+- 言語を増やすときは、`selected-line-tools.pot` を写して `<言語>.po` を作り、訳を書くだけでよい（I-13）。
+- 単体テスト（`tests/i18n.test.ts`）で、ソースの中の UI の文字列がすべて `selected-line-tools.pot` にあることと、各 PO ファイルがすべての文字列を訳していることを確かめる。
 
 ## 9. エラーと例外の扱い
 
@@ -270,7 +275,7 @@ const ascending = mode === 'codepoint'
 
 | 種類 | 対象 | 方法 | 状態 |
 | --- | --- | --- | --- |
-| 単体テスト | `src/core/` のすべての関数、翻訳ファイルの整合性 | Jest（ts-jest）。`tests/` に置く。`npm test` で実行する | 45 件、すべて成功（2026-11-28） |
+| 単体テスト | `src/core/` のすべての関数、翻訳ファイルの整合性 | Jest（ts-jest）。`tests/` に置く。`npm test` で実行する | 70 件、すべて成功（2026-11-28） |
 | 結合テスト（手動） | メニュー、コマンドパレット、Undo、設定の反映、翻訳、リッチテキストエディタでの動作、改行文字 | Joplin にプラグインを読み込み、[../03_test/manual-test-checklist.md](../03_test/manual-test-checklist.md) に沿って確かめる | 未実施 |
 
 単体テストで確かめていること：
@@ -307,7 +312,7 @@ const ascending = mode === 'codepoint'
 | UI-4、UI-5 | 4.1 | `src/index.ts`、`src/commands.ts` |
 | UI-6 | 4.4、9 章 | `src/index.ts`、`src/contentScripts/codeMirror6.ts` |
 | UI-7 | 5.2 | `src/contentScripts/codeMirror6.ts` |
-| UI-8 | 8 章 | `src/i18n/`、`src/locales/`、`scripts/compile-po.js` |
+| UI-8 | 8 章 | `src/i18n/`、`locales/`、`scripts/compile-po.js` |
 | ST-1〜ST-4 | 7 章 | `src/settings.ts` |
 | NFR-1、NFR-2 | 1 章 P-2、P-5、5.2 | `src/contentScripts/codeMirror6.ts` |
 | NFR-3 | 1 章 P-3、P-4 | `src/contentScripts/codeMirror6.ts` |

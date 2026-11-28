@@ -3,7 +3,7 @@
 import joplin from 'api';
 import { ContentScriptType, MenuItem, MenuItemLocation } from 'api/types';
 import { COMMANDS, ENABLED_CONDITION } from './commands';
-import { CONTENT_SCRIPT_ID, EDITOR_COMMAND, PLUGIN_PREFIX } from './constants';
+import { CONTENT_SCRIPT_ID, EDITOR_COMMAND, PLUGIN_NAME, PLUGIN_PREFIX } from './constants';
 import { LineOperation } from './core/types';
 import { _, initI18n } from './i18n';
 import { readSettings, registerSettings } from './settings';
@@ -52,7 +52,8 @@ joplin.plugins.register({
 			});
 		}
 
-		const menuLabel = _('Selected Line Tools');
+		// The plugin's name is not translated.
+		const menuLabel = PLUGIN_NAME;
 		await joplin.views.menus.create(`${PLUGIN_PREFIX}.editMenu`, menuLabel, buildMenuItems(), MenuItemLocation.Edit);
 		await joplin.views.menus.create(`${PLUGIN_PREFIX}.editorContextMenu`, menuLabel, buildMenuItems(), MenuItemLocation.EditorContextMenu);
 	},

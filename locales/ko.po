@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: selected-line-tools\n"
+"Report-Msgid-Bugs-To: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/issues\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Sort selected lines (ascending)"
+msgstr "선택한 줄을 오름차순으로 정렬"
+
+msgid "Sort selected lines (descending)"
+msgstr "선택한 줄을 내림차순으로 정렬"
+
+msgid "Remove adjacent duplicate lines"
+msgstr "연속된 중복 줄 삭제"
+
+msgid "Remove leading whitespace"
+msgstr "줄 앞의 공백 문자 삭제"
+
+msgid "Remove trailing whitespace"
+msgstr "줄 끝의 공백 문자 삭제"
+
+msgid "Settings for sorting and whitespace removal on the selected lines."
+msgstr "선택한 줄의 정렬과 공백 문자 삭제에 관한 설정입니다."
+
+msgid "Sort: comparison method"
+msgstr "정렬: 비교 방식"
+
+msgid "Unicode collation (language-independent)"
+msgstr "Unicode 정렬 순서(언어에 의존하지 않음)"
+
+msgid "Code point order (same as LC_ALL=C sort)"
+msgstr "코드 포인트 순서(LC_ALL=C sort와 동일)"
+
+msgid "Sort: ignore case"
+msgstr "정렬: 대소문자 구분 안 함"
+
+msgid "Applies only to Unicode collation."
+msgstr "Unicode 정렬 순서일 때만 적용됩니다."
+
+msgid "Sort: compare digit sequences as numbers"
+msgstr "정렬: 숫자열을 수치로 비교"
+
+msgid "Applies only to Unicode collation. For example, item2 is placed before item10."
+msgstr "Unicode 정렬 순서일 때만 적용됩니다. 예를 들어 item2를 item10보다 앞에 둡니다."
+
+msgid "Whitespace to remove"
+msgstr "삭제할 공백 문자"
+
+msgid "All Unicode whitespace (including full-width space)"
+msgstr "모든 Unicode 공백 문자(전각 공백 포함)"
+
+msgid "Space and tab only"
+msgstr "반각 공백과 탭만"
+
+msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
+msgstr "'줄 앞의 공백 문자 삭제'와 '줄 끝의 공백 문자 삭제'에서 사용합니다."

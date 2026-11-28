@@ -5,7 +5,7 @@ import { LineOperation } from './core/types';
 
 export interface CommandDefinition {
 	name: string;
-	/** English label. Also the msgid in src/locales/*.po. */
+	/** English label. Also the msgid in locales/*.po. */
 	label: string;
 	operation: LineOperation;
 	/** Commands in different groups are separated in the menus. */

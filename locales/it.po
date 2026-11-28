@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: selected-line-tools\n"
+"Report-Msgid-Bugs-To: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/issues\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sort selected lines (ascending)"
+msgstr "Ordina le righe selezionate (crescente)"
+
+msgid "Sort selected lines (descending)"
+msgstr "Ordina le righe selezionate (decrescente)"
+
+msgid "Remove adjacent duplicate lines"
+msgstr "Rimuovi le righe duplicate consecutive"
+
+msgid "Remove leading whitespace"
+msgstr "Rimuovi gli spazi a inizio riga"
+
+msgid "Remove trailing whitespace"
+msgstr "Rimuovi gli spazi a fine riga"
+
+msgid "Settings for sorting and whitespace removal on the selected lines."
+msgstr "Impostazioni per l’ordinamento e la rimozione degli spazi nelle righe selezionate."
+
+msgid "Sort: comparison method"
+msgstr "Ordinamento: metodo di confronto"
+
+msgid "Unicode collation (language-independent)"
+msgstr "Collazione Unicode (indipendente dalla lingua)"
+
+msgid "Code point order (same as LC_ALL=C sort)"
+msgstr "Ordine dei punti di codice (come LC_ALL=C sort)"
+
+msgid "Sort: ignore case"
+msgstr "Ordinamento: ignora maiuscole e minuscole"
+
+msgid "Applies only to Unicode collation."
+msgstr "Si applica solo alla collazione Unicode."
+
+msgid "Sort: compare digit sequences as numbers"
+msgstr "Ordinamento: confronta le sequenze di cifre come numeri"
+
+msgid "Applies only to Unicode collation. For example, item2 is placed before item10."
+msgstr "Si applica solo alla collazione Unicode. Ad esempio, item2 viene posto prima di item10."
+
+msgid "Whitespace to remove"
+msgstr "Spazi da rimuovere"
+
+msgid "All Unicode whitespace (including full-width space)"
+msgstr "Tutti gli spazi Unicode (incluso lo spazio a larghezza piena)"
+
+msgid "Space and tab only"
+msgstr "Solo spazio e tabulazione"
+
+msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
+msgstr "Usato da «Rimuovi gli spazi a inizio riga» e «Rimuovi gli spazi a fine riga»."

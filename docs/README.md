@@ -1,6 +1,6 @@
 # ドキュメント一覧
 
-Selected Line Tools（選択行ツール）の開発ドキュメントの索引。ドキュメントは原則 Markdown 形式とし、版は git の履歴で管理する（ファイル名に版番号は付けない）。
+Selected Line Tools の開発ドキュメントの索引。ドキュメントは原則 Markdown 形式とし、版は git の履歴で管理する（ファイル名に版番号は付けない）。
 
 ## リポジトリのフォルダ構成
 
@@ -15,17 +15,23 @@ joplin-plugin-selected-line-tools/
 │   ├── decisions/                … 意思決定の記録（検討事項の結論と、その理由）
 │   └── archive/                  … 退避した古い資料（更新しない）
 ├── src/                          … プラグインのソースコード（構成は設計書 3 章）
-├── scripts/                      … ビルド補助のスクリプト（PO ファイルの変換など）
+├── locales/                      … UI の翻訳（gettext の .pot と .po）
+├── scripts/                      … ビルド補助のスクリプト（PO ファイルの変換、README の日本語部分の生成）
 ├── tests/                        … 単体テスト
 ├── api/                          … Joplin プラグイン API の型定義（雛形が生成。編集しない）
 ├── dist/、publish/               … ビルドの出力（git の管理外。publish/ に .jpl ができる）
-├── README.md                     … 利用者向けの説明（公開用、英語）
-├── LICENSE                       … MIT ライセンス
+├── README.md / README.ja.md      … 利用者向けの説明（README.md は英語の後に日本語。日本語部分は README.ja.md から生成）
+├── CHANGELOG.md / .ja.md         … 変更履歴
+├── CONTRIBUTING.md / .ja.md      … ビルド、テスト、翻訳、プルリクエストの説明
+├── SECURITY.md / .ja.md          … 脆弱性の報告先
+├── THIRD_PARTY_NOTICES.md / .ja.md … サードパーティのソフトウェアの表示（.jpl にも同梱）
+├── LICENSE                       … MIT ライセンス（.jpl にも同梱）
 ├── GENERATOR_DOC.md              … 雛形の説明（雛形が生成）
-└── package.json、plugin.config.json、webpack.config.js、tsconfig.json、jest.config.js
+└── package.json、plugin.config.json、webpack.config.js、tsconfig.json、jest.config.js、.gitattributes
 ```
 
 - 雛形は `generator-joplin` 3.7.2 で生成した。`docs/` は雛形の構成と重ならない。
+- リポジトリ直下の基本文書の構成は、joplin-plugin-note-history-diff に合わせ、英語版と日本語版（`.ja.md`）を対で置く。
 - まだ作っていないフォルダ（`decisions/`）は、最初のファイルを置くときに作る。検討事項の結論は、当面 [open-issues.md](01_requirements/open-issues.md) の「決定の記録」に書く。
 
 ## ドキュメント

@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: selected-line-tools\n"
+"Report-Msgid-Bugs-To: https://github.com/akiratamcat/joplin-plugin-selected-line-tools/issues\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Sort selected lines (ascending)"
+msgstr "將所選行依遞增排序"
+
+msgid "Sort selected lines (descending)"
+msgstr "將所選行依遞減排序"
+
+msgid "Remove adjacent duplicate lines"
+msgstr "刪除連續的重複行"
+
+msgid "Remove leading whitespace"
+msgstr "刪除行首空白字元"
+
+msgid "Remove trailing whitespace"
+msgstr "刪除行尾空白字元"
+
+msgid "Settings for sorting and whitespace removal on the selected lines."
+msgstr "所選行的排序與空白字元刪除的設定。"
+
+msgid "Sort: comparison method"
+msgstr "排序：比較方式"
+
+msgid "Unicode collation (language-independent)"
+msgstr "Unicode 定序（與語言無關）"
+
+msgid "Code point order (same as LC_ALL=C sort)"
+msgstr "碼位順序（與 LC_ALL=C sort 相同）"
+
+msgid "Sort: ignore case"
+msgstr "排序：忽略大小寫"
+
+msgid "Applies only to Unicode collation."
+msgstr "僅在 Unicode 定序時有效。"
+
+msgid "Sort: compare digit sequences as numbers"
+msgstr "排序：將數字序列依數值比較"
+
+msgid "Applies only to Unicode collation. For example, item2 is placed before item10."
+msgstr "僅在 Unicode 定序時有效。例如，item2 會排在 item10 之前。"
+
+msgid "Whitespace to remove"
+msgstr "要刪除的空白字元"
+
+msgid "All Unicode whitespace (including full-width space)"
+msgstr "所有 Unicode 空白字元（包括全形空格）"
+
+msgid "Space and tab only"
+msgstr "僅半形空格與定位字元"
+
+msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
+msgstr "用於「刪除行首空白字元」與「刪除行尾空白字元」。"
