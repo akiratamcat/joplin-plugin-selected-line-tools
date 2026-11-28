@@ -1,0 +1,13 @@
+{
+	"compilerOptions": {
+		"outDir": "./dist/",
+		"module": "commonjs",
+		"target": "es2020",
+		"jsx": "react",
+		"allowJs": true,
+		"baseUrl": ".",
+		"strict": true,
+		"skipLibCheck": true
+	},
+	"include": ["src/**/*", "tests/**/*", "api/**/*"]
+}

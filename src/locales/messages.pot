@@ -1,0 +1,59 @@
+# Translation template for Selected Line Tools.
+# Copy this file to <language>.po (for example ja.po or zh_CN.po) and fill in msgstr.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Selected Line Tools"
+msgstr ""
+
+msgid "Sort selected lines (ascending)"
+msgstr ""
+
+msgid "Sort selected lines (descending)"
+msgstr ""
+
+msgid "Remove adjacent duplicate lines"
+msgstr ""
+
+msgid "Remove leading whitespace"
+msgstr ""
+
+msgid "Remove trailing whitespace"
+msgstr ""
+
+msgid "Settings for sorting and whitespace removal on the selected lines."
+msgstr ""
+
+msgid "Sort: comparison method"
+msgstr ""
+
+msgid "Unicode collation (language-independent)"
+msgstr ""
+
+msgid "Code point order (same as LC_ALL=C sort)"
+msgstr ""
+
+msgid "Sort: ignore case"
+msgstr ""
+
+msgid "Applies only to Unicode collation."
+msgstr ""
+
+msgid "Sort: compare digit sequences as numbers"
+msgstr ""
+
+msgid "Applies only to Unicode collation. For example, item2 is placed before item10."
+msgstr ""
+
+msgid "Whitespace to remove"
+msgstr ""
+
+msgid "All Unicode whitespace (including full-width space)"
+msgstr ""
+
+msgid "Space and tab only"
+msgstr ""
+
+msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
+msgstr ""

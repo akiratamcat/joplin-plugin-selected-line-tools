@@ -1,0 +1,59 @@
+# Japanese translation for Selected Line Tools.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Selected Line Tools"
+msgstr "選択行ツール"
+
+msgid "Sort selected lines (ascending)"
+msgstr "選択行を昇順にソート"
+
+msgid "Sort selected lines (descending)"
+msgstr "選択行を降順にソート"
+
+msgid "Remove adjacent duplicate lines"
+msgstr "連続した重複行を削除"
+
+msgid "Remove leading whitespace"
+msgstr "行頭の空白文字を削除"
+
+msgid "Remove trailing whitespace"
+msgstr "行末の空白文字を削除"
+
+msgid "Settings for sorting and whitespace removal on the selected lines."
+msgstr "選択行のソートと空白文字の削除に関する設定です。"
+
+msgid "Sort: comparison method"
+msgstr "ソート：比較方式"
+
+msgid "Unicode collation (language-independent)"
+msgstr "Unicode 照合順（言語に依存しない）"
+
+msgid "Code point order (same as LC_ALL=C sort)"
+msgstr "コードポイント順（LC_ALL=C sort と同じ）"
+
+msgid "Sort: ignore case"
+msgstr "ソート：大文字と小文字を区別しない"
+
+msgid "Applies only to Unicode collation."
+msgstr "Unicode 照合順のときだけ有効です。"
+
+msgid "Sort: compare digit sequences as numbers"
+msgstr "ソート：数字の並びを数値として比べる"
+
+msgid "Applies only to Unicode collation. For example, item2 is placed before item10."
+msgstr "Unicode 照合順のときだけ有効です。たとえば item2 を item10 より前に置きます。"
+
+msgid "Whitespace to remove"
+msgstr "削除する空白文字"
+
+msgid "All Unicode whitespace (including full-width space)"
+msgstr "Unicode の空白すべて（全角スペースを含む）"
+
+msgid "Space and tab only"
+msgstr "半角スペースとタブだけ"
+
+msgid "Used by \"Remove leading whitespace\" and \"Remove trailing whitespace\"."
+msgstr "「行頭の空白文字を削除」と「行末の空白文字を削除」で使います。"

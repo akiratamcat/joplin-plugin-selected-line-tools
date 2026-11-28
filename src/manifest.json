@@ -1,0 +1,16 @@
+{
+	"manifest_version": 1,
+	"id": "io.github.akiratamcat.selected-line-tools",
+	"app_min_version": "3.7",
+	"version": "1.0.0",
+	"name": "Selected Line Tools",
+	"description": "Sort, remove adjacent duplicates, and trim whitespace on the selected lines in the Markdown editor.",
+	"author": "akiratamcat",
+	"homepage_url": "https://github.com/akiratamcat/joplin-plugin-selected-line-tools",
+	"repository_url": "https://github.com/akiratamcat/joplin-plugin-selected-line-tools",
+	"keywords": [],
+	"categories": [],
+	"screenshots": [],
+	"icons": {},
+	"promo_tile": {}
+}
