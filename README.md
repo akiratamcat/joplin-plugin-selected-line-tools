@@ -1,10 +1,21 @@
 # Selected Line Tools
 
-Sort the selected lines, remove adjacent duplicate lines, and trim leading or trailing whitespace in the [Joplin](https://joplinapp.org/) Markdown editor.
+Sort, remove adjacent duplicates, trim, join and wrap the selected lines in the [Joplin](https://joplinapp.org/) Markdown editor.
 
-Run `sort`, `uniq` and `trim`-like operations from a menu without leaving your note. Lines in English, in other languages, or in a mix of languages are all handled with the same rules.
+Run `sort`, `uniq`, `trim`, `paste -s` and `fold`-like operations from a menu without leaving your note. Lines in English, in other languages, or in a mix of languages are all handled with the same rules.
 
 日本語：[このページの後半](#日本語)（[README.ja.md](README.ja.md) と同じ内容）
+
+![The Selected Line Tools commands in Edit > Selected Line Tools and in the editor's right-click menu](docs/images/main-window-light-theme-english.png)
+
+<details>
+<summary>More screenshots: Japanese user interface, settings</summary>
+
+![The commands with the Japanese user interface](docs/images/main-window-light-theme-japanese.png)
+
+![The settings in Tools > Options > Selected Line Tools](docs/images/settings-light-theme-english.png)
+
+</details>
 
 ## Features
 
@@ -106,9 +117,20 @@ Issues page.
 <!-- The Japanese half below is generated from README.ja.md by npm run readme. Edit README.ja.md, not this part. -->
 <!-- ja:start -->
 
-[Joplin](https://joplinapp.org/) の Markdown エディタで、選択した行を並べ替えたり、連続した重複行や行頭・行末の空白を削除したりするプラグインです。
+[Joplin](https://joplinapp.org/) の Markdown エディタで、選択した行の並べ替え、連続した重複行と空白の削除、連結、指定位置での改行を行うプラグインです。
 
-`sort`、`uniq`、`trim` と同じような処理を、ノートを離れずにメニューから実行できます。英語とそれ以外の言語が混ざった行も、同じ規則で処理します。
+`sort`、`uniq`、`trim`、`paste -s`、`fold` と同じような処理を、ノートを離れずにメニューから実行できます。英語とそれ以外の言語が混ざった行も、同じ規則で処理します。
+
+![「編集」→「Selected Line Tools」とエディタの右クリックメニューに並ぶ機能（日本語の表示）](docs/images/main-window-light-theme-japanese.png)
+
+<details>
+<summary>ほかの画面：英語の表示、設定画面</summary>
+
+![英語の表示](docs/images/main-window-light-theme-english.png)
+
+![「ツール」→「オプション」→「Selected Line Tools」の設定画面（英語の表示）](docs/images/settings-light-theme-english.png)
+
+</details>
 
 ### 機能
 

@@ -1,10 +1,21 @@
 # Selected Line Tools
 
-[Joplin](https://joplinapp.org/) の Markdown エディタで、選択した行を並べ替えたり、連続した重複行や行頭・行末の空白を削除したりするプラグインです。
+[Joplin](https://joplinapp.org/) の Markdown エディタで、選択した行の並べ替え、連続した重複行と空白の削除、連結、指定位置での改行を行うプラグインです。
 
-`sort`、`uniq`、`trim` と同じような処理を、ノートを離れずにメニューから実行できます。英語とそれ以外の言語が混ざった行も、同じ規則で処理します。
+`sort`、`uniq`、`trim`、`paste -s`、`fold` と同じような処理を、ノートを離れずにメニューから実行できます。英語とそれ以外の言語が混ざった行も、同じ規則で処理します。
 
 [English README](README.md)
+
+![「編集」→「Selected Line Tools」とエディタの右クリックメニューに並ぶ機能（日本語の表示）](docs/images/main-window-light-theme-japanese.png)
+
+<details>
+<summary>ほかの画面：英語の表示、設定画面</summary>
+
+![英語の表示](docs/images/main-window-light-theme-english.png)
+
+![「ツール」→「オプション」→「Selected Line Tools」の設定画面（英語の表示）](docs/images/settings-light-theme-english.png)
+
+</details>
 
 ## 機能
 

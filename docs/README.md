@@ -11,6 +11,8 @@ joplin-plugin-selected-line-tools/
 │   ├── 01_requirements/          … 要件書、要件のレビュー記録、検討事項一覧
 │   ├── 02_design/                … 設計書
 │   ├── 03_test/                  … テスト計画、手動テストのチェックリスト
+│   ├── 04_release/               … 公開の準備（紹介文、リリースノートの下書き、公開の手順）
+│   ├── images/                   … スクリーンショット（README と manifest.json で使う）
 │   ├── research/                 … 調査メモ（Joplin API の動作確認の結果など）
 │   ├── decisions/                … 意思決定の記録（検討事項の結論と、その理由）
 │   └── archive/                  … 退避した古い資料（更新しない）
@@ -55,6 +57,12 @@ joplin-plugin-selected-line-tools/
 | ファイル | 内容 | 状態 |
 | --- | --- | --- |
 | [manual-test-checklist.md](03_test/manual-test-checklist.md) | 結合テスト（手動）のチェックリスト | 未実施 |
+
+### 04_release（公開）
+
+| ファイル | 内容 | 状態 |
+| --- | --- | --- |
+| [release-v1.0.0.md](04_release/release-v1.0.0.md) | 1.0.0 の公開の準備（英語 / 日本語の紹介文、リリースノートの下書き、スクリーンショット、公開の手順） | 準備中（スクリーンショットまで済み） |
 
 ### research（調査）
 

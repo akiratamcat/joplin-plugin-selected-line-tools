@@ -1,6 +1,12 @@
 {
   "name": "joplin-plugin-selected-line-tools",
   "version": "1.0.0",
+  "description": "Sort, remove adjacent duplicates, trim, join and wrap the selected lines in the Joplin Markdown editor. / Joplin の Markdown エディタで選択した行の並べ替え、連続した重複行と空白の削除、連結、指定位置での改行を行います。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akiratamcat/joplin-plugin-selected-line-tools.git"
+  },
+  "author": "akiratamcat",
   "scripts": {
     "i18n:compile": "node scripts/compile-po.js",
     "readme": "node scripts/readme.mjs",
@@ -10,11 +16,6 @@
     "test": "npm run i18n:compile && node scripts/readme.mjs --check && jest",
     "updateVersion": "webpack --env joplin-plugin-config=updateVersion",
     "update": "npm install -g generator-joplin && yo joplin --node-package-manager npm --update --force"
-  },
-  "description": "Sort, remove adjacent duplicates, and trim whitespace on the selected lines in the Joplin Markdown editor.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/akiratamcat/joplin-plugin-selected-line-tools.git"
   },
   "license": "MIT",
   "keywords": [
